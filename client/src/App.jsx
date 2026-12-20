@@ -1,83 +1,182 @@
-import React, { useEffect, useMemo, useState } from "react";
+import React, { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   Link,
+  NavLink,
   Navigate,
   Route,
   Routes,
   useNavigate,
+  useLocation,
   useParams
 } from "react-router-dom";
 import { api, authConfig, SERVER_URL } from "./api";
+import ResourceFilters from "./search/ResourceFilters";
+import { filterResources } from "./search/filters";
+
+const Practice = lazy(() => import("./practice/Practice"));
+const SearchPage = lazy(() => import("./search/SearchPage"));
+const MCQManager = lazy(() => import("./admin/MCQManager"));
 
 function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  useEffect(() => setMenuOpen(false), [location.pathname, location.search]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = e => { if (e.key === "Escape") setMenuOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [menuOpen]);
   return (
-    <header className="topbar">
+    <header className="topbar phase-header">
       <Link className="brand" to="/">
-        {/* <span className="brand-mark">U</span> */}
-        <img
-  src="/logo.png"
-  alt="Unseen Class"
-  className="brand-logo"
-/>
-        <span>
-          <strong>UNSEEN CLASS</strong>
-          <small>Maharashtra SSC Study Hub</small>
-        </span>
+        <img src="/logo.png" alt="Unseen Class" className="brand-logo" width="52" height="52" />
+        <span><strong>UNSEEN CLASS</strong><small>Maharashtra SSC Study Hub</small></span>
       </Link>
-      <nav>
-  <Link to="/">Home</Link>
-  <Link to="/subjects">Subjects</Link>
-  <Link to="/pyqs" className="pyq-nav">PYQs</Link>
-
-  <a
-    href="https://youtube.com/@unseenclass"
-    target="_blank"
-    rel="noopener noreferrer"
-    className="youtube-link"
-  >
-    ▶ Subscribe
-  </a>
-
-  <Link to="/admin/login" className="admin-link">Admin</Link>
-</nav>
+      <div className="mobile-nav-actions">
+        <Link className="mobile-search" to="/search">Search</Link>
+        <button type="button" className="menu-button" onClick={() => setMenuOpen(open => !open)} aria-expanded={menuOpen} aria-controls="main-navigation">{menuOpen ? "Close" : "Menu"}</button>
+      </div>
+      <nav id="main-navigation" className={menuOpen ? "main-navigation open" : "main-navigation"} aria-label="Main navigation">
+        <NavLink end to="/">Home</NavLink>
+        <NavLink to="/subjects">Subjects</NavLink>
+        <NavLink to="/pyqs">PYQs</NavLink>
+        <NavLink to="/practice">MCQ Practice</NavLink>
+        <NavLink to="/daily-challenge">Daily Challenge</NavLink>
+        <NavLink to="/search" className="nav-search">Search</NavLink>
+        <a href="https://youtube.com/@unseenclass" target="_blank" rel="noopener noreferrer" className="nav-youtube">YouTube</a>
+        <NavLink to="/admin/login" className="admin-link">Admin</NavLink>
+      </nav>
     </header>
   );
 }
 
 function Footer() {
-  return <footer>© {new Date().getFullYear()} Unseen Class · Learn • Practice • Revise • Score</footer>;
+  return <footer>© {new Date().getFullYear()} Unseen Class · Learn, Practice, Revise, Score</footer>;
+}
+
+function HomeSearch() {
+  const [query, setQuery] = useState("");
+  const navigate = useNavigate();
+  return <form className="home-search" onSubmit={e => { e.preventDefault(); navigate("/search" + (query.trim() ? "?q=" + encodeURIComponent(query.trim()) : "")); }}>
+    <label className="sr-only" htmlFor="home-search">Search study material</label>
+    <input id="home-search" type="search" maxLength={100} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search notes, chapters, PYQs…" />
+    <button className="primary-btn" type="submit">Search</button>
+  </form>;
+}
+
+function PracticeEntry() {
+  return <section className="home-practice">
+    <div className="home-practice-heading"><h2>Practise what you learn</h2><span>Free · No login</span></div>
+    <div className="home-practice-grid">
+      <Link to="/practice" className="home-practice-card">
+        <span className="home-practice-symbol" aria-hidden="true">MCQ</span>
+        <div><h3>MCQ Practice</h3><p>Science 1 &amp; 2, with answers and explanations</p><strong>Start practice →</strong></div>
+      </Link>
+      <Link to="/daily-challenge" className="home-practice-card daily-entry">
+        <span className="home-practice-symbol" aria-hidden="true">5</span>
+        <div><h3>Daily Challenge</h3><p>Five fresh revision questions each day</p><strong>Play today →</strong></div>
+      </Link>
+    </div>
+  </section>;
+}
+
+function ExamCountdown() {
+  const examDate = new Date("2027-02-15T00:00:00");
+
+  const getTimeLeft = () => {
+    const remaining = Math.max(examDate.getTime() - Date.now(), 0);
+
+    return {
+      days: Math.floor(remaining / (1000 * 60 * 60 * 24)),
+      hours: Math.floor((remaining / (1000 * 60 * 60)) % 24),
+      minutes: Math.floor((remaining / (1000 * 60)) % 60),
+      seconds: Math.floor((remaining / 1000) % 60)
+    };
+  };
+
+  const [timeLeft, setTimeLeft] = useState(getTimeLeft);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setTimeLeft(getTimeLeft()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const units = [
+    ["days", "Days"],
+    ["hours", "Hours"],
+    ["minutes", "Minutes"],
+    ["seconds", "Seconds"]
+  ];
+
+  return (
+    <section className="exam-countdown" aria-label="SSC Board exam countdown">
+      <div className="exam-countdown-info">
+        <span className="exam-calendar" aria-hidden="true">▦</span>
+        <div>
+          <strong>SSC Board Exam 2027</strong>
+          <span>Your goal. Your hard work. Your result.</span>
+        </div>
+      </div>
+
+      <div className="exam-countdown-time">
+        {units.map(([key, label]) => (
+          <div className="countdown-unit" key={key}>
+            <strong>{String(timeLeft[key]).padStart(2, "0")}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="exam-countdown-motive">
+        <span className="exam-target" aria-hidden="true">◎</span>
+        <div>
+          <strong>Time to</strong>
+          <span>Boost Your Preparation</span>
+        </div>
+      </div>
+    </section>
+  );
 }
 
 function Home() {
   const [subjects, setSubjects] = useState([]);
+  const [subjectStatus, setSubjectStatus] = useState("loading");
 
   useEffect(() => {
-    api.get("/public/subjects").then(r => setSubjects(r.data));
+    const controller = new AbortController();
+    api.get("/public/subjects", { signal: controller.signal })
+      .then(r => { setSubjects(r.data); setSubjectStatus("ready"); })
+      .catch(() => { if (!controller.signal.aborted) setSubjectStatus("error"); });
+    return () => controller.abort();
   }, []);
 
   return (
     <>
-      <section className="hero">
+      <ExamCountdown />
+      <section className="hero phase-hero">
         <div>
-          <span className="eyebrow">MAHARASHTRA SSC BOARD</span>
+          <span className="eyebrow">MAHARASHTRA SSC BOARD · CLASS 10</span>
           <h1>Study smarter.<br /><span>Score better.</span></h1>
-          <p>Chapter-wise notes, important questions, MCQs and previous-year resources — made for Class 10 SSC students.</p>
-          <Link className="primary-btn" to="/subjects">Explore Study Material →</Link>
-           <a
-        href="https://youtube.com/@unseenclass"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="youtube-subscribe-btn"
-      >
-        ▶ Subscribe on YouTube
-      </a>
+          <p>Chapter-wise notes, important questions, MCQs and previous-year papers. Study at your own pace, for free.</p>
+          <HomeSearch />
+          <div className="hero-quick-links">
+            <Link to="/subjects">Explore subjects →</Link>
+            <Link to="/pyqs">View PYQs →</Link>
+            <a href="https://youtube.com/@unseenclass" target="_blank" rel="noopener noreferrer">YouTube</a>
+          </div>
         </div>
-        <div className="hero-card">
-          <div className="hero-orbit">📚</div>
-          <strong>Everything in one place</strong>
-          <span>Notes · PYQs · MCQs · Revision</span>
+        <div className="hero-card phase-hero-card">
+          <div className="hero-study-illustration" aria-hidden="true">
+            <div className="hero-study-paper"><span>REVISION</span><i></i><i></i><i></i><b>✓</b></div>
+            <div className="hero-study-badge"><strong>MCQ</strong><small>Practice</small></div>
+          </div>
+          <strong>Learn. Practise. Revise.</strong>
+          <span>Notes, PYQs and interactive practice.</span>
+          <Link to="/practice" className="hero-practice-link">Explore practice →</Link>
         </div>
       </section>
+      <PracticeEntry />
 
       <section className="section">
         <div className="section-heading">
@@ -101,7 +200,9 @@ function Home() {
           ))}
         </div>
 
-        {!subjects.length && <Empty text="Subjects will appear here once the admin adds them." />}
+        {subjectStatus === "loading" && <Empty text="Loading subjects…" />}
+        {subjectStatus === "error" && <Empty text="Study materials could not load right now. You can still use MCQ Practice." />}
+        {subjectStatus === "ready" && !subjects.length && <Empty text="Subjects will appear here once the admin adds them." />}
 
         <Link className="pyq-banner" to="/pyqs">
           <span className="pyq-icon">📄</span>
@@ -116,51 +217,24 @@ function Home() {
   );
 }
 
-
 function Subjects() {
-  const [subjects, setSubjects] = useState(() => {
-    try {
-      return JSON.parse(sessionStorage.getItem("subjects_cache")) || [];
-    } catch {
-      return [];
-    }
-  });
-
-  const [loading, setLoading] = useState(subjects.length === 0);
-
-  useEffect(() => {
-    api.get("/public/subjects")
-      .then(r => {
-        setSubjects(r.data);
-        sessionStorage.setItem("subjects_cache", JSON.stringify(r.data));
-      })
-      .finally(() => setLoading(false));
-  }, []);
-
-  if (loading) return <Loader />;
+  const [subjects, setSubjects] = useState([]);
+  useEffect(() => { api.get("/public/subjects").then(r => setSubjects(r.data)); }, []);
 
   return (
     <section className="section page">
       <span className="eyebrow">STUDY MATERIAL</span>
       <h1>All Subjects</h1>
       <p className="muted">Pick a subject and start with any chapter.</p>
-
       <div className="subject-grid">
         {subjects.map(s => (
           <Link className="subject-card" key={s._id} to={`/subject/${s.slug}`}>
             <span className="subject-icon">{s.icon}</span>
-            <div>
-              <h3>{s.name}</h3>
-              <p>{s.description || "View chapters →"}</p>
-            </div>
+            <div><h3>{s.name}</h3><p>{s.description || "View chapters →"}</p></div>
             <span className="arrow">→</span>
           </Link>
         ))}
       </div>
-
-      {!subjects.length && (
-        <Empty text="Subjects will appear here once the admin adds them." />
-      )}
     </section>
   );
 }
@@ -199,42 +273,81 @@ function SubjectPage() {
   );
 }
 
+function useResourceFocus(data, setQuery, setType) {
+  const location = useLocation();
+  const resourceId = new URLSearchParams(location.search).get("resource");
+  useEffect(() => {
+    setQuery("");
+    if (setType) setType("");
+  }, [resourceId, data]);
+  useEffect(() => {
+    if (!resourceId || !data) return;
+    const timer = window.setTimeout(() => document.getElementById("resource-" + resourceId)?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+    return () => window.clearTimeout(timer);
+  }, [resourceId, data]);
+  return resourceId;
+}
+
+async function openResource(resource, setError) {
+  setError("");
+  const popup = window.open("about:blank", "_blank");
+  if (popup) popup.opener = null;
+  try {
+    const r = await api.post(`/public/resources/${resource._id}/download`);
+    if (!r.data.fileUrl) throw new Error("PDF not available");
+    const url = new URL(r.data.fileUrl, SERVER_URL + "/").href;
+    if (popup) popup.location.href = url;
+    else window.location.assign(url);
+  } catch {
+    if (popup) popup.close();
+    setError("Could not open the PDF. Please try again.");
+  }
+}
+
 function ChapterPage() {
   const { id } = useParams();
   const [data, setData] = useState(null);
+  const [error, setError] = useState("");
+  const [downloadError, setDownloadError] = useState("");
+  const [query, setQuery] = useState("");
+  const [type, setType] = useState("");
+  const focusId = useResourceFocus(data, setQuery, setType);
 
-  const load = () => api.get(`/public/chapters/${id}`).then(r => setData(r.data));
-  useEffect(() => { load(); }, [id]);
+  useEffect(() => {
+    setData(null); setError(""); setDownloadError("");
+    const controller = new AbortController();
+    api.get(`/public/chapters/${id}`, { signal: controller.signal })
+      .then(r => setData(r.data))
+      .catch(() => { if (!controller.signal.aborted) setError("Chapter could not be loaded. Please try again."); });
+    return () => controller.abort();
+  }, [id]);
 
-  const download = async (resource) => {
-    const r = await api.post(`/public/resources/${resource._id}/download`);
-    window.open(r.data.fileUrl, "_blank");
-  };
-
+  if (error) return <section className="section page"><Link to="/subjects" className="back">← All subjects</Link><Empty text={error} /></section>;
   if (!data) return <Loader />;
-
+  const visible = filterResources(data.resources, query, type);
   return (
     <section className="section page">
       <Link className="back" to={`/subject/${data.chapter.subject.slug}`}>← Back to {data.chapter.subject.name}</Link>
       <span className="eyebrow">CHAPTER</span>
       <h1>{data.chapter.name}</h1>
       <p className="muted">{data.chapter.description}</p>
-
+      <ResourceFilters query={query} onQuery={setQuery} type={type} onType={setType} resources={data.resources} />
+      {!!data.resources.length && <p className="resource-count" role="status">{visible.length} of {data.resources.length} resources</p>}
+      {downloadError && <div className="error" role="alert">{downloadError}</div>}
       <div className="resource-grid">
-        {data.resources.map(r => (
-          <article className="resource-card" key={r._id}>
+        {visible.map(r => (
+          <article className={`resource-card ${focusId === r._id ? "resource-highlight" : ""}`} id={`resource-${r._id}`} key={r._id}>
             <span className="resource-type">{r.type}</span>
             <h3>{r.title}</h3>
             <p>{r.description || "Study resource for this chapter."}</p>
             <div className="resource-actions">
-              {r.fileUrl && <button onClick={() => download(r)}>📄 View / Download PDF</button>}
-              {r.youtubeUrl && <a href={r.youtubeUrl} target="_blank" rel="noreferrer">▶ Watch video</a>}
+              {r.fileUrl && <button onClick={() => openResource(r, setDownloadError)}>View / Download PDF</button>}
+              {r.youtubeUrl && <a href={r.youtubeUrl} target="_blank" rel="noreferrer">Watch video</a>}
             </div>
           </article>
         ))}
       </div>
-
-      {!data.resources.length && <Empty text="Resources are coming soon for this chapter." />}
+      {!visible.length && <Empty text={data.resources.length ? "No resources match these filters." : "Resources are coming soon for this chapter."} />}
     </section>
   );
 }
@@ -276,43 +389,41 @@ function PYQSubjectPage() {
   const { slug } = useParams();
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
+  const [downloadError, setDownloadError] = useState("");
+  const [query, setQuery] = useState("");
+  const focusId = useResourceFocus(data, setQuery);
 
   useEffect(() => {
-    api.get(`/public/pyqs/${slug}`)
+    setData(null); setError(""); setDownloadError("");
+    const controller = new AbortController();
+    api.get(`/public/pyqs/${slug}`, { signal: controller.signal })
       .then(r => setData(r.data))
-      .catch(() => setError("Subject not found"));
+      .catch(() => { if (!controller.signal.aborted) setError("Subject could not be loaded. Please try again."); });
+    return () => controller.abort();
   }, [slug]);
 
-  const download = async (resource) => {
-    const r = await api.post(`/public/resources/${resource._id}/download`);
-    window.open(r.data.fileUrl, "_blank");
-  };
-
-  if (error) return <section className="section page"><Empty text={error} /></section>;
+  if (error) return <section className="section page"><Link to="/pyqs" className="back">← All PYQs</Link><Empty text={error} /></section>;
   if (!data) return <Loader />;
-
+  const visible = filterResources(data.resources, query);
   return (
     <section className="section page">
       <Link className="back" to="/pyqs">← All subjects</Link>
-      <span className="eyebrow">{data.subject.icon} {data.subject.name} · PYQs</span>
+      <span className="eyebrow">{data.subject.name} · PYQs</span>
       <h1>{data.subject.name} PYQs</h1>
       <p className="muted">All previous-year question paper PDFs uploaded for {data.subject.name}.</p>
-
+      <ResourceFilters query={query} onQuery={setQuery} resources={data.resources} typeFilter={false} />
+      {!!data.resources.length && <p className="resource-count" role="status">{visible.length} of {data.resources.length} papers</p>}
+      {downloadError && <div className="error" role="alert">{downloadError}</div>}
       <div className="pyq-list">
-        {data.resources.map((r, i) => (
-          <article className="pyq-row" key={r._id}>
+        {visible.map((r, i) => (
+          <article className={`pyq-row ${focusId === r._id ? "resource-highlight" : ""}`} id={`resource-${r._id}`} key={r._id}>
             <span className="pyq-number">{String(i + 1).padStart(2, "0")}</span>
-            <div>
-              <strong>{r.title}</strong>
-              <small>Previous Year Question Paper</small>
-              {r.description && <p>{r.description}</p>}
-            </div>
-            <button onClick={() => download(r)}>📄 Download PDF</button>
+            <div><strong>{r.title}</strong><small>Previous Year Question Paper</small>{r.description && <p>{r.description}</p>}</div>
+            <button onClick={() => openResource(r, setDownloadError)}>Download PDF</button>
           </article>
         ))}
       </div>
-
-      {!data.resources.length && <Empty text={`No PYQ PDFs have been uploaded for ${data.subject.name} yet.`} />}
+      {!visible.length && <Empty text={data.resources.length ? "No papers match your search." : `No PYQ PDFs have been uploaded for ${data.subject.name} yet.`} />}
     </section>
   );
 }
@@ -469,6 +580,7 @@ function Admin() {
       <aside className="sidebar">
         <Link className="brand" to="/"><span className="brand-mark">U</span><strong>UNSEEN CLASS</strong></Link>
         <button className={tab==="resources"?"active":""} onClick={()=>setTab("resources")}>📄 Resources</button>
+        <button className={tab==="mcqs"?"active":""} onClick={()=>setTab("mcqs")}>Manage MCQs</button>
         <button className={tab==="pyqs"?"active":""} onClick={()=>setTab("pyqs")}>📑 PYQs</button>
         <button className={tab==="chapters"?"active":""} onClick={()=>setTab("chapters")}>📚 Chapters</button>
         <button className={tab==="subjects"?"active":""} onClick={()=>setTab("subjects")}>📘 Subjects</button>
@@ -491,6 +603,8 @@ function Admin() {
             ["Downloads", stats?.downloads ?? "—", "⬇️"]
           ].map(([label,value,icon]) => <div className="stat" key={label}><span>{icon}</span><div><strong>{value}</strong><small>{label}</small></div></div>)}
         </div>
+
+        {tab === "mcqs" && <Suspense fallback={<div className="loader">Loading MCQ Manager…</div>}><MCQManager onUnauthorized={logout} /></Suspense>}
 
         {tab === "resources" && (
           <>
@@ -658,20 +772,25 @@ function Loader(){ return <div className="loader">Loading…</div>; }
 function Empty({text}){ return <div className="empty">{text}</div>; }
 
 export default function App() {
+  const { pathname } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
   return (
     <>
       <Header />
       <main>
-        <Routes>
+        <Suspense fallback={<Loader />}><Routes>
           <Route path="/" element={<Home />} />
           <Route path="/subjects" element={<Subjects />} />
           <Route path="/subject/:slug" element={<SubjectPage />} />
           <Route path="/chapter/:id" element={<ChapterPage />} />
           <Route path="/pyqs" element={<PYQs />} />
           <Route path="/pyqs/:slug" element={<PYQSubjectPage />} />
+          <Route path="/search" element={<SearchPage />} />
+          <Route path="/practice" element={<Practice key="practice" />} />
+          <Route path="/daily-challenge" element={<Practice key="daily" daily />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<Protected><Admin /></Protected>} />
-        </Routes>
+        </Routes></Suspense>
       </main>
       <Footer />
     </>

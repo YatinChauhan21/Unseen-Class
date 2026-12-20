@@ -6,6 +6,7 @@ import { connectDB } from "./config/db.js";
 import authRoutes from "./routes/auth.js";
 import publicRoutes from "./routes/public.js";
 import adminRoutes from "./routes/admin.js";
+import { createMCQPublicRouter, createMCQAdminRouter } from "./mcq/routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -40,6 +41,9 @@ app.use(
   })
 );
 
+// Authenticate large MCQ uploads before parsing; preserve the existing JSON limit for other APIs.
+app.use("/api/admin/mcq", createMCQAdminRouter());
+app.use("/api/public/mcq", createMCQPublicRouter());
 app.use(express.json());
 
 app.use("/uploads", express.static(path.resolve("uploads")));

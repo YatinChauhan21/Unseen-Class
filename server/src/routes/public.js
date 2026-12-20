@@ -3,7 +3,10 @@ import Subject from "../models/Subject.js";
 import Chapter from "../models/Chapter.js";
 import Resource from "../models/Resource.js";
 
+import searchRoutes from "./search.js";
+
 const router = Router();
+router.use("/search", searchRoutes);
 
 router.get("/subjects", async (_req, res) => {
   const subjects = await Subject.find().sort({ order: 1, name: 1 }).lean();
@@ -73,3 +76,4 @@ router.post("/resources/:id/download", async (req, res) => {
 });
 
 export default router;
+

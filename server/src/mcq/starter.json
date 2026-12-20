@@ -1,0 +1,1554 @@
+[
+  {
+    "id": "science-1",
+    "name": "Science 1",
+    "chapters": [
+      {
+        "id": "science-1-ch-1",
+        "number": 1,
+        "name": "Gravitation",
+        "questions": [
+          {
+            "id": "science-1-1-1",
+            "text": "Two masses stay the same, but their separation doubles. What happens to their gravitational attraction?",
+            "options": [
+              "It becomes one fourth",
+              "It doubles",
+              "It becomes half",
+              "It becomes four times"
+            ],
+            "answer": 0,
+            "explanation": "Newton's law gives F proportional to 1/r². Doubling r reduces F to one fourth.",
+            "subject": "Science 1",
+            "chapter": "Gravitation"
+          },
+          {
+            "id": "science-1-1-2",
+            "text": "An object weighs 90 N on Earth. Approximately what will it weigh on the Moon?",
+            "options": [
+              "90 N",
+              "15 N",
+              "540 N",
+              "45 N"
+            ],
+            "answer": 1,
+            "explanation": "The Moon's gravitational acceleration is about one sixth of Earth's.",
+            "subject": "Science 1",
+            "chapter": "Gravitation"
+          },
+          {
+            "id": "science-1-1-3",
+            "text": "What shape describes the orbit of a planet around the Sun according to Kepler?",
+            "options": [
+              "A straight line",
+              "A square",
+              "An ellipse",
+              "A spiral"
+            ],
+            "answer": 2,
+            "explanation": "Kepler's first law describes elliptical planetary orbits.",
+            "subject": "Science 1",
+            "chapter": "Gravitation"
+          },
+          {
+            "id": "science-1-1-4",
+            "text": "Where on Earth's surface is gravitational acceleration generally greatest?",
+            "options": [
+              "At the equator",
+              "At every point equally",
+              "At the tropics only",
+              "At the poles"
+            ],
+            "answer": 3,
+            "explanation": "The value of g is greater at the poles than at the equator.",
+            "subject": "Science 1",
+            "chapter": "Gravitation"
+          },
+          {
+            "id": "science-1-1-5",
+            "text": "Which quantity remains unchanged when an object moves from Earth to the Moon?",
+            "options": [
+              "Mass",
+              "Weight",
+              "Gravitational acceleration",
+              "Gravitational force on it"
+            ],
+            "answer": 0,
+            "explanation": "Mass measures the amount of matter. Weight depends on local gravitational acceleration.",
+            "subject": "Science 1",
+            "chapter": "Gravitation"
+          }
+        ]
+      },
+      {
+        "id": "science-1-ch-2",
+        "number": 2,
+        "name": "Periodic Classification of Elements",
+        "questions": [
+          {
+            "id": "science-1-2-1",
+            "text": "Which feature determines the order of elements in the modern periodic table?",
+            "options": [
+              "Atomic radius",
+              "Atomic number",
+              "Atomic mass alone",
+              "Density"
+            ],
+            "answer": 1,
+            "explanation": "The modern periodic law is based on atomic number.",
+            "subject": "Science 1",
+            "chapter": "Periodic Classification of Elements"
+          },
+          {
+            "id": "science-1-2-2",
+            "text": "How many groups does the modern periodic table contain?",
+            "options": [
+              "7",
+              "8",
+              "18",
+              "16"
+            ],
+            "answer": 2,
+            "explanation": "The table contains 18 vertical groups and 7 horizontal periods.",
+            "subject": "Science 1",
+            "chapter": "Periodic Classification of Elements"
+          },
+          {
+            "id": "science-1-2-3",
+            "text": "What generally happens to atomic size across a period from left to right?",
+            "options": [
+              "It increases",
+              "It stays constant",
+              "It doubles at each step",
+              "It decreases"
+            ],
+            "answer": 3,
+            "explanation": "Increasing nuclear attraction across a period generally decreases atomic radius.",
+            "subject": "Science 1",
+            "chapter": "Periodic Classification of Elements"
+          },
+          {
+            "id": "science-1-2-4",
+            "text": "Sodium and potassium belong to the same group. What do they have in common?",
+            "options": [
+              "Similar outer-shell electron arrangement",
+              "Identical atomic numbers",
+              "Identical atomic masses",
+              "The same number of occupied shells"
+            ],
+            "answer": 0,
+            "explanation": "Elements in the same group have similar valence-electron arrangements.",
+            "subject": "Science 1",
+            "chapter": "Periodic Classification of Elements"
+          },
+          {
+            "id": "science-1-2-5",
+            "text": "Which family includes bromine?",
+            "options": [
+              "Noble gases",
+              "Halogens",
+              "Alkali metals",
+              "Alkaline earth metals"
+            ],
+            "answer": 1,
+            "explanation": "Bromine is a halogen in group 17.",
+            "subject": "Science 1",
+            "chapter": "Periodic Classification of Elements"
+          }
+        ]
+      },
+      {
+        "id": "science-1-ch-3",
+        "number": 3,
+        "name": "Chemical Reactions and Equations",
+        "questions": [
+          {
+            "id": "science-1-3-1",
+            "text": "In a chemical equation, what appears before the reaction arrow?",
+            "options": [
+              "Products",
+              "Only catalysts",
+              "Reactants",
+              "Only gases"
+            ],
+            "answer": 2,
+            "explanation": "Reactants are written on the left side of a chemical equation.",
+            "subject": "Science 1",
+            "chapter": "Chemical Reactions and Equations"
+          },
+          {
+            "id": "science-1-3-2",
+            "text": "One compound breaks down into two simpler products. Which reaction type is this?",
+            "options": [
+              "Combination",
+              "Neutralisation only",
+              "Double displacement",
+              "Decomposition"
+            ],
+            "answer": 3,
+            "explanation": "In decomposition a single reactant gives two or more products.",
+            "subject": "Science 1",
+            "chapter": "Chemical Reactions and Equations"
+          },
+          {
+            "id": "science-1-3-3",
+            "text": "An ion loses an electron during a reaction. Which process has occurred?",
+            "options": [
+              "Oxidation",
+              "Reduction",
+              "Condensation",
+              "Crystallisation"
+            ],
+            "answer": 0,
+            "explanation": "Oxidation involves loss of electrons.",
+            "subject": "Science 1",
+            "chapter": "Chemical Reactions and Equations"
+          },
+          {
+            "id": "science-1-3-4",
+            "text": "Two ionic compounds exchange partners to form new compounds. How is this reaction classified?",
+            "options": [
+              "Combination",
+              "Double displacement",
+              "Decomposition",
+              "Single displacement"
+            ],
+            "answer": 1,
+            "explanation": "Both compounds exchange ions in a double displacement reaction.",
+            "subject": "Science 1",
+            "chapter": "Chemical Reactions and Equations"
+          },
+          {
+            "id": "science-1-3-5",
+            "text": "What is the concise symbolic representation of a chemical reaction called?",
+            "options": [
+              "Atomic number",
+              "Structural isomer",
+              "Chemical equation",
+              "Periodic table"
+            ],
+            "answer": 2,
+            "explanation": "A chemical equation represents reactants and products with symbols and formulae.",
+            "subject": "Science 1",
+            "chapter": "Chemical Reactions and Equations"
+          }
+        ]
+      },
+      {
+        "id": "science-1-ch-4",
+        "number": 4,
+        "name": "Effects of Electric Current",
+        "questions": [
+          {
+            "id": "science-1-4-1",
+            "text": "What is the SI unit used to express electric power?",
+            "options": [
+              "Volt",
+              "Ampere",
+              "Ohm",
+              "Watt"
+            ],
+            "answer": 3,
+            "explanation": "Power is measured in watts; it is the rate of energy transfer.",
+            "subject": "Science 1",
+            "chapter": "Effects of Electric Current"
+          },
+          {
+            "id": "science-1-4-2",
+            "text": "Why is tungsten used in an incandescent bulb filament?",
+            "options": [
+              "It has a very high melting point",
+              "It melts at room temperature",
+              "It is an electrical insulator",
+              "It is a liquid metal"
+            ],
+            "answer": 0,
+            "explanation": "Tungsten can withstand the high temperature of a glowing filament.",
+            "subject": "Science 1",
+            "chapter": "Effects of Electric Current"
+          },
+          {
+            "id": "science-1-4-3",
+            "text": "Which alloy is commonly used as the heating element of an electric heater?",
+            "options": [
+              "Bronze",
+              "Nichrome",
+              "Brass",
+              "Solder"
+            ],
+            "answer": 1,
+            "explanation": "Nichrome has suitable electrical resistance and withstands high temperatures.",
+            "subject": "Science 1",
+            "chapter": "Effects of Electric Current"
+          },
+          {
+            "id": "science-1-4-4",
+            "text": "What device automatically breaks a circuit when current exceeds a safe limit?",
+            "options": [
+              "Voltmeter",
+              "Galvanometer",
+              "MCB",
+              "Transformer"
+            ],
+            "answer": 2,
+            "explanation": "A miniature circuit breaker interrupts excessive current.",
+            "subject": "Science 1",
+            "chapter": "Effects of Electric Current"
+          },
+          {
+            "id": "science-1-4-5",
+            "text": "Which scientist is associated with electromagnetic induction?",
+            "options": [
+              "Kepler",
+              "Mendeleev",
+              "Darwin",
+              "Michael Faraday"
+            ],
+            "answer": 3,
+            "explanation": "Faraday demonstrated the principle of electromagnetic induction.",
+            "subject": "Science 1",
+            "chapter": "Effects of Electric Current"
+          }
+        ]
+      },
+      {
+        "id": "science-1-ch-5",
+        "number": 5,
+        "name": "Heat",
+        "questions": [
+          {
+            "id": "science-1-5-1",
+            "text": "At what temperature does liquid water have its maximum density?",
+            "options": [
+              "4 °C",
+              "0 °C",
+              "40 °C",
+              "100 °C"
+            ],
+            "answer": 0,
+            "explanation": "Pure water has minimum volume and maximum density at approximately 4 °C.",
+            "subject": "Science 1",
+            "chapter": "Heat"
+          },
+          {
+            "id": "science-1-5-2",
+            "text": "Which apparatus demonstrates the anomalous expansion of water?",
+            "options": [
+              "Electric motor",
+              "Hope's apparatus",
+              "Simple microscope",
+              "Wilfley table"
+            ],
+            "answer": 1,
+            "explanation": "Hope's apparatus demonstrates the unusual behaviour of water near 4 °C.",
+            "subject": "Science 1",
+            "chapter": "Heat"
+          },
+          {
+            "id": "science-1-5-3",
+            "text": "Which unit correctly represents specific heat capacity in SI?",
+            "options": [
+              "J/kg",
+              "W/K",
+              "J/(kg·K)",
+              "N/m"
+            ],
+            "answer": 2,
+            "explanation": "Specific heat capacity is energy per unit mass per unit temperature change.",
+            "subject": "Science 1",
+            "chapter": "Heat"
+          },
+          {
+            "id": "science-1-5-4",
+            "text": "What happens to water's volume when it cools from 4 °C toward 0 °C?",
+            "options": [
+              "It decreases",
+              "It remains constant",
+              "It becomes zero",
+              "It increases"
+            ],
+            "answer": 3,
+            "explanation": "Water expands when cooled below its temperature of maximum density.",
+            "subject": "Science 1",
+            "chapter": "Heat"
+          },
+          {
+            "id": "science-1-5-5",
+            "text": "How much heat is approximately required to raise 1 kg of water by 1 °C?",
+            "options": [
+              "4180 J",
+              "418 J",
+              "4.18 J",
+              "41 800 J"
+            ],
+            "answer": 0,
+            "explanation": "Water has a specific heat capacity of about 4180 J/(kg·K).",
+            "subject": "Science 1",
+            "chapter": "Heat"
+          }
+        ]
+      },
+      {
+        "id": "science-1-ch-6",
+        "number": 6,
+        "name": "Refraction of Light",
+        "questions": [
+          {
+            "id": "science-1-6-1",
+            "text": "A pencil partly immersed in water appears bent. Which phenomenon explains this?",
+            "options": [
+              "Magnetism",
+              "Refraction",
+              "Diffraction alone",
+              "Evaporation"
+            ],
+            "answer": 1,
+            "explanation": "Light changes direction as it passes between water and air.",
+            "subject": "Science 1",
+            "chapter": "Refraction of Light"
+          },
+          {
+            "id": "science-1-6-2",
+            "text": "Which quantity is dimensionless?",
+            "options": [
+              "Wavelength",
+              "Frequency",
+              "Refractive index",
+              "Speed"
+            ],
+            "answer": 2,
+            "explanation": "Refractive index is a ratio and has no physical unit.",
+            "subject": "Science 1",
+            "chapter": "Refraction of Light"
+          },
+          {
+            "id": "science-1-6-3",
+            "text": "A light ray makes a 30° angle with a flat surface. What is its angle of incidence?",
+            "options": [
+              "30°",
+              "90°",
+              "120°",
+              "60°"
+            ],
+            "answer": 3,
+            "explanation": "Incidence is measured from the normal, which is perpendicular to the surface.",
+            "subject": "Science 1",
+            "chapter": "Refraction of Light"
+          },
+          {
+            "id": "science-1-6-4",
+            "text": "A prism separates white light into colours. What is this called?",
+            "options": [
+              "Dispersion",
+              "Absorption",
+              "Conduction",
+              "Interference only"
+            ],
+            "answer": 0,
+            "explanation": "Dispersion separates light into its constituent colours.",
+            "subject": "Science 1",
+            "chapter": "Refraction of Light"
+          },
+          {
+            "id": "science-1-6-5",
+            "text": "Which effect allows the Sun to remain visible briefly after it is geometrically below the horizon?",
+            "options": [
+              "Magnetic induction",
+              "Atmospheric refraction",
+              "Sound reflection",
+              "Total absorption"
+            ],
+            "answer": 1,
+            "explanation": "Refraction through Earth's atmosphere changes the apparent position of the Sun.",
+            "subject": "Science 1",
+            "chapter": "Refraction of Light"
+          }
+        ]
+      },
+      {
+        "id": "science-1-ch-7",
+        "number": 7,
+        "name": "Lenses",
+        "questions": [
+          {
+            "id": "science-1-7-1",
+            "text": "Which type of lens always produces a diminished virtual image of a real object?",
+            "options": [
+              "Convex lens",
+              "Plane mirror",
+              "Concave lens",
+              "Glass prism"
+            ],
+            "answer": 2,
+            "explanation": "A diverging concave lens forms an upright, virtual and diminished image.",
+            "subject": "Science 1",
+            "chapter": "Lenses"
+          },
+          {
+            "id": "science-1-7-2",
+            "text": "A convex lens has a focal length of +0.25 m. What is its power?",
+            "options": [
+              "+0.25 D",
+              "-4 D",
+              "+2 D",
+              "+4 D"
+            ],
+            "answer": 3,
+            "explanation": "Lens power P = 1/f with focal length in metres.",
+            "subject": "Science 1",
+            "chapter": "Lenses"
+          },
+          {
+            "id": "science-1-7-3",
+            "text": "Through which point can a ray pass in a thin lens without changing direction?",
+            "options": [
+              "Optical centre",
+              "Principal focus",
+              "Centre of curvature",
+              "Focal plane edge"
+            ],
+            "answer": 0,
+            "explanation": "A ray through the optical centre of a thin lens is undeviated.",
+            "subject": "Science 1",
+            "chapter": "Lenses"
+          },
+          {
+            "id": "science-1-7-4",
+            "text": "An object is located at twice the focal length of a convex lens. Where does its real image form?",
+            "options": [
+              "At the optical centre",
+              "At twice the focal length on the other side",
+              "At the focus only",
+              "At infinity"
+            ],
+            "answer": 1,
+            "explanation": "For an object at 2F, a convex lens produces a same-size real inverted image at 2F on the opposite side.",
+            "subject": "Science 1",
+            "chapter": "Lenses"
+          },
+          {
+            "id": "science-1-7-5",
+            "text": "Which lens is used to correct myopia?",
+            "options": [
+              "Convex lens",
+              "Plane glass",
+              "Concave lens",
+              "Opaque lens"
+            ],
+            "answer": 2,
+            "explanation": "A concave lens diverges light before it enters a short-sighted eye.",
+            "subject": "Science 1",
+            "chapter": "Lenses"
+          }
+        ]
+      },
+      {
+        "id": "science-1-ch-8",
+        "number": 8,
+        "name": "Metallurgy",
+        "questions": [
+          {
+            "id": "science-1-8-1",
+            "text": "What is the protective zinc coating on iron called?",
+            "options": [
+              "Distillation",
+              "Crystallisation",
+              "Sublimation",
+              "Galvanization"
+            ],
+            "answer": 3,
+            "explanation": "Galvanization helps protect iron against corrosion.",
+            "subject": "Science 1",
+            "chapter": "Metallurgy"
+          },
+          {
+            "id": "science-1-8-2",
+            "text": "Which metals are the main components of bronze?",
+            "options": [
+              "Copper and tin",
+              "Copper and zinc",
+              "Iron and carbon",
+              "Aluminium and magnesium"
+            ],
+            "answer": 0,
+            "explanation": "Bronze is primarily an alloy of copper and tin.",
+            "subject": "Science 1",
+            "chapter": "Metallurgy"
+          },
+          {
+            "id": "science-1-8-3",
+            "text": "Which oxide can react with both acids and bases?",
+            "options": [
+              "Carbon dioxide",
+              "Aluminium oxide",
+              "Potassium oxide",
+              "Sulphur dioxide"
+            ],
+            "answer": 1,
+            "explanation": "Aluminium oxide is amphoteric.",
+            "subject": "Science 1",
+            "chapter": "Metallurgy"
+          },
+          {
+            "id": "science-1-8-4",
+            "text": "Which of these metals is most reactive: copper, iron, zinc or aluminium?",
+            "options": [
+              "Copper",
+              "Iron",
+              "Aluminium",
+              "Zinc"
+            ],
+            "answer": 2,
+            "explanation": "Aluminium is above zinc, iron and copper in the reactivity series.",
+            "subject": "Science 1",
+            "chapter": "Metallurgy"
+          },
+          {
+            "id": "science-1-8-5",
+            "text": "What is a mineral from which a metal can be economically extracted called?",
+            "options": [
+              "Alloy",
+              "Gangue",
+              "Slag",
+              "Ore"
+            ],
+            "answer": 3,
+            "explanation": "An ore is a mineral source suitable for economical metal extraction.",
+            "subject": "Science 1",
+            "chapter": "Metallurgy"
+          }
+        ]
+      },
+      {
+        "id": "science-1-ch-9",
+        "number": 9,
+        "name": "Carbon Compounds",
+        "questions": [
+          {
+            "id": "science-1-9-1",
+            "text": "How many valence electrons are present in a neutral carbon atom?",
+            "options": [
+              "4",
+              "2",
+              "6",
+              "8"
+            ],
+            "answer": 0,
+            "explanation": "Carbon has four electrons in its outermost shell.",
+            "subject": "Science 1",
+            "chapter": "Carbon Compounds"
+          },
+          {
+            "id": "science-1-9-2",
+            "text": "Which class of hydrocarbons contains a carbon-carbon triple bond?",
+            "options": [
+              "Alkanes",
+              "Alkynes",
+              "Alkenes",
+              "Alcohols"
+            ],
+            "answer": 1,
+            "explanation": "Alkynes contain at least one carbon-carbon triple bond.",
+            "subject": "Science 1",
+            "chapter": "Carbon Compounds"
+          },
+          {
+            "id": "science-1-9-3",
+            "text": "Compounds have the same molecular formula but different structural formulae. What is this phenomenon?",
+            "options": [
+              "Electrolysis",
+              "Corrosion",
+              "Structural isomerism",
+              "Neutralisation"
+            ],
+            "answer": 2,
+            "explanation": "Structural isomers have the same molecular formula with different atom arrangements.",
+            "subject": "Science 1",
+            "chapter": "Carbon Compounds"
+          },
+          {
+            "id": "science-1-9-4",
+            "text": "What is the mass difference between consecutive members of a homologous series?",
+            "options": [
+              "12 u",
+              "16 u",
+              "18 u",
+              "14 u"
+            ],
+            "answer": 3,
+            "explanation": "Consecutive members differ by a CH₂ unit, equal to 14 u.",
+            "subject": "Science 1",
+            "chapter": "Carbon Compounds"
+          },
+          {
+            "id": "science-1-9-5",
+            "text": "Which of these hydrocarbons has a ring structure?",
+            "options": [
+              "Benzene",
+              "Ethane",
+              "Propane",
+              "Ethene"
+            ],
+            "answer": 0,
+            "explanation": "Benzene has six carbon atoms arranged in a ring.",
+            "subject": "Science 1",
+            "chapter": "Carbon Compounds"
+          }
+        ]
+      },
+      {
+        "id": "science-1-ch-10",
+        "number": 10,
+        "name": "Space Missions",
+        "questions": [
+          {
+            "id": "science-1-10-1",
+            "text": "Which was the first artificial satellite placed in orbit around Earth?",
+            "options": [
+              "Apollo 11",
+              "Sputnik 1",
+              "Chandrayaan-1",
+              "Swayam"
+            ],
+            "answer": 1,
+            "explanation": "Sputnik 1 was launched by the Soviet Union in 1957.",
+            "subject": "Science 1",
+            "chapter": "Space Missions"
+          },
+          {
+            "id": "science-1-10-2",
+            "text": "What is the approximate escape speed from Earth's surface?",
+            "options": [
+              "1.12 km/s",
+              "7.9 m/s",
+              "11.2 km/s",
+              "112 m/s"
+            ],
+            "answer": 2,
+            "explanation": "Escape speed near Earth's surface is approximately 11.2 km/s, ignoring air resistance.",
+            "subject": "Science 1",
+            "chapter": "Space Missions"
+          },
+          {
+            "id": "science-1-10-3",
+            "text": "Which spacecraft-related technology makes satellite communication possible?",
+            "options": [
+              "Natural tides",
+              "Lunar eclipses",
+              "Microscopes",
+              "Artificial satellites"
+            ],
+            "answer": 3,
+            "explanation": "Artificial satellites relay communication signals.",
+            "subject": "Science 1",
+            "chapter": "Space Missions"
+          },
+          {
+            "id": "science-1-10-4",
+            "text": "Who was the first person to walk on the Moon?",
+            "options": [
+              "Neil Armstrong",
+              "Rakesh Sharma",
+              "Yuri Gagarin",
+              "Kalpana Chawla"
+            ],
+            "answer": 0,
+            "explanation": "Neil Armstrong stepped onto the lunar surface during Apollo 11.",
+            "subject": "Science 1",
+            "chapter": "Space Missions"
+          },
+          {
+            "id": "science-1-10-5",
+            "text": "What is Earth's closest natural celestial neighbour?",
+            "options": [
+              "Mars",
+              "The Moon",
+              "Venus",
+              "Jupiter"
+            ],
+            "answer": 1,
+            "explanation": "The Moon is Earth's natural satellite and closest celestial body.",
+            "subject": "Science 1",
+            "chapter": "Space Missions"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "science-2",
+    "name": "Science 2",
+    "chapters": [
+      {
+        "id": "science-2-ch-1",
+        "number": 1,
+        "name": "Heredity and Evolution",
+        "questions": [
+          {
+            "id": "science-2-1-1",
+            "text": "Which process produces messenger RNA from DNA?",
+            "options": [
+              "Translation",
+              "Transcription",
+              "Replication of protein",
+              "Cell division"
+            ],
+            "answer": 1,
+            "explanation": "Transcription makes an RNA copy of information in DNA.",
+            "subject": "Science 2",
+            "chapter": "Heredity and Evolution"
+          },
+          {
+            "id": "science-2-1-2",
+            "text": "Which base occurs in DNA but is normally absent from mRNA?",
+            "options": [
+              "Adenine",
+              "Guanine",
+              "Thymine",
+              "Cytosine"
+            ],
+            "answer": 2,
+            "explanation": "RNA uses uracil in place of thymine.",
+            "subject": "Science 2",
+            "chapter": "Heredity and Evolution"
+          },
+          {
+            "id": "science-2-1-3",
+            "text": "Who proposed evolution by natural selection?",
+            "options": [
+              "Michael Faraday",
+              "Gregor Mendel",
+              "Willard Libby",
+              "Charles Darwin"
+            ],
+            "answer": 3,
+            "explanation": "Darwin developed the theory of evolution through natural selection.",
+            "subject": "Science 2",
+            "chapter": "Heredity and Evolution"
+          },
+          {
+            "id": "science-2-1-4",
+            "text": "Which method helps estimate the age of ancient organic remains?",
+            "options": [
+              "Carbon dating",
+              "Electroplating",
+              "Chromatography",
+              "Mitosis"
+            ],
+            "answer": 0,
+            "explanation": "Carbon dating estimates age using radioactive carbon in once-living material.",
+            "subject": "Science 2",
+            "chapter": "Heredity and Evolution"
+          },
+          {
+            "id": "science-2-1-5",
+            "text": "Similar early developmental stages of organisms provide which type of evolutionary evidence?",
+            "options": [
+              "Geographical",
+              "Embryological",
+              "Chemical equation",
+              "Electromagnetic"
+            ],
+            "answer": 1,
+            "explanation": "Embryological evidence compares the development of embryos.",
+            "subject": "Science 2",
+            "chapter": "Heredity and Evolution"
+          }
+        ]
+      },
+      {
+        "id": "science-2-ch-2",
+        "number": 2,
+        "name": "Life Processes in Living Organisms Part 1",
+        "questions": [
+          {
+            "id": "science-2-2-1",
+            "text": "Which protein is associated with the organic matrix of bones?",
+            "options": [
+              "Haemoglobin",
+              "Melanin",
+              "Ossein",
+              "Insulin"
+            ],
+            "answer": 2,
+            "explanation": "Ossein is the organic protein component of bone.",
+            "subject": "Science 2",
+            "chapter": "Life Processes in Living Organisms Part 1"
+          },
+          {
+            "id": "science-2-2-2",
+            "text": "What molecule is commonly called the energy currency of the cell?",
+            "options": [
+              "DNA",
+              "RNA",
+              "Starch",
+              "ATP"
+            ],
+            "answer": 3,
+            "explanation": "ATP provides readily usable energy for cellular processes.",
+            "subject": "Science 2",
+            "chapter": "Life Processes in Living Organisms Part 1"
+          },
+          {
+            "id": "science-2-2-3",
+            "text": "Which stage occurs first during mitotic nuclear division?",
+            "options": [
+              "Prophase",
+              "Anaphase",
+              "Telophase",
+              "Metaphase"
+            ],
+            "answer": 0,
+            "explanation": "Prophase precedes metaphase, anaphase and telophase.",
+            "subject": "Science 2",
+            "chapter": "Life Processes in Living Organisms Part 1"
+          },
+          {
+            "id": "science-2-2-4",
+            "text": "Which form of cell division normally produces two genetically similar daughter cells?",
+            "options": [
+              "Meiosis",
+              "Mitosis",
+              "Fertilisation",
+              "Transcription"
+            ],
+            "answer": 1,
+            "explanation": "Mitosis preserves chromosome number in the daughter cells.",
+            "subject": "Science 2",
+            "chapter": "Life Processes in Living Organisms Part 1"
+          },
+          {
+            "id": "science-2-2-5",
+            "text": "How many pairs of chromosomes are normally present in a human somatic cell?",
+            "options": [
+              "46",
+              "22",
+              "23",
+              "92"
+            ],
+            "answer": 2,
+            "explanation": "A normal human somatic cell has 46 chromosomes arranged in 23 pairs.",
+            "subject": "Science 2",
+            "chapter": "Life Processes in Living Organisms Part 1"
+          }
+        ]
+      },
+      {
+        "id": "science-2-ch-3",
+        "number": 3,
+        "name": "Life Processes in Living Organisms Part 2",
+        "questions": [
+          {
+            "id": "science-2-3-1",
+            "text": "Twins develop when one embryo separates into two. Which term describes these twins?",
+            "options": [
+              "Dizygotic",
+              "Polyploid",
+              "Haploid",
+              "Monozygotic"
+            ],
+            "answer": 3,
+            "explanation": "Monozygotic twins develop from a single fertilised egg.",
+            "subject": "Science 2",
+            "chapter": "Life Processes in Living Organisms Part 2"
+          },
+          {
+            "id": "science-2-3-2",
+            "text": "Which part of a flower produces pollen?",
+            "options": [
+              "Anther",
+              "Stigma",
+              "Ovary",
+              "Sepal"
+            ],
+            "answer": 0,
+            "explanation": "Pollen grains develop in the anther.",
+            "subject": "Science 2",
+            "chapter": "Life Processes in Living Organisms Part 2"
+          },
+          {
+            "id": "science-2-3-3",
+            "text": "A cell produced through meiosis has what chromosome number relative to its diploid parent?",
+            "options": [
+              "Double",
+              "Half",
+              "Four times",
+              "Unchanged"
+            ],
+            "answer": 1,
+            "explanation": "Meiosis reduces chromosome number from diploid to haploid.",
+            "subject": "Science 2",
+            "chapter": "Life Processes in Living Organisms Part 2"
+          },
+          {
+            "id": "science-2-3-4",
+            "text": "Which asexual reproduction process involves an organism splitting into distinct pieces that develop independently?",
+            "options": [
+              "Pollination",
+              "Fertilisation",
+              "Fragmentation",
+              "Transcription"
+            ],
+            "answer": 2,
+            "explanation": "In fragmentation, pieces of the parent can develop into new organisms.",
+            "subject": "Science 2",
+            "chapter": "Life Processes in Living Organisms Part 2"
+          },
+          {
+            "id": "science-2-3-5",
+            "text": "Which asexual division pattern is found in Paramecium?",
+            "options": [
+              "Longitudinal binary fission",
+              "Budding only",
+              "Spore formation",
+              "Transverse binary fission"
+            ],
+            "answer": 3,
+            "explanation": "Paramecium divides across its body by transverse binary fission.",
+            "subject": "Science 2",
+            "chapter": "Life Processes in Living Organisms Part 2"
+          }
+        ]
+      },
+      {
+        "id": "science-2-ch-4",
+        "number": 4,
+        "name": "Environmental Management",
+        "questions": [
+          {
+            "id": "science-2-4-1",
+            "text": "Which example represents a non-living component of an ecosystem?",
+            "options": [
+              "Water",
+              "Grass",
+              "Fungi",
+              "Insects"
+            ],
+            "answer": 0,
+            "explanation": "Water is an abiotic component of the ecosystem.",
+            "subject": "Science 2",
+            "chapter": "Environmental Management"
+          },
+          {
+            "id": "science-2-4-2",
+            "text": "Variation between individuals within the same species is called what type of biodiversity?",
+            "options": [
+              "Ecosystem diversity",
+              "Genetic diversity",
+              "Species diversity",
+              "Climatic diversity"
+            ],
+            "answer": 1,
+            "explanation": "Genetic diversity describes variation within a species.",
+            "subject": "Science 2",
+            "chapter": "Environmental Management"
+          },
+          {
+            "id": "science-2-4-3",
+            "text": "Which organisms form the first trophic level of a food chain?",
+            "options": [
+              "Primary consumers",
+              "Secondary consumers",
+              "Producers",
+              "Apex consumers"
+            ],
+            "answer": 2,
+            "explanation": "Producers make their own food and form the first trophic level.",
+            "subject": "Science 2",
+            "chapter": "Environmental Management"
+          },
+          {
+            "id": "science-2-4-4",
+            "text": "Which action supports biodiversity conservation?",
+            "options": [
+              "Destroying forests",
+              "Removing all local species",
+              "Increasing pollution",
+              "Protecting natural habitats"
+            ],
+            "answer": 3,
+            "explanation": "Habitat protection preserves species and their ecosystems.",
+            "subject": "Science 2",
+            "chapter": "Environmental Management"
+          },
+          {
+            "id": "science-2-4-5",
+            "text": "Which of these is an inorganic abiotic component?",
+            "options": [
+              "Oxygen",
+              "Protein",
+              "Carbohydrate",
+              "Fat"
+            ],
+            "answer": 0,
+            "explanation": "Oxygen is an inorganic component; the other options are organic compounds.",
+            "subject": "Science 2",
+            "chapter": "Environmental Management"
+          }
+        ]
+      },
+      {
+        "id": "science-2-ch-5",
+        "number": 5,
+        "name": "Towards Green Energy",
+        "questions": [
+          {
+            "id": "science-2-5-1",
+            "text": "Solar photovoltaic cells directly convert sunlight into which form of energy?",
+            "options": [
+              "Sound energy",
+              "Electrical energy",
+              "Chemical energy only",
+              "Gravitational energy"
+            ],
+            "answer": 1,
+            "explanation": "Photovoltaic cells produce electrical energy from light.",
+            "subject": "Science 2",
+            "chapter": "Towards Green Energy"
+          },
+          {
+            "id": "science-2-5-2",
+            "text": "A hydroelectric plant uses moving water to turn what?",
+            "options": [
+              "A solar cell",
+              "A battery",
+              "A turbine",
+              "A microscope"
+            ],
+            "answer": 2,
+            "explanation": "Water turns the turbine, which drives the generator.",
+            "subject": "Science 2",
+            "chapter": "Towards Green Energy"
+          },
+          {
+            "id": "science-2-5-3",
+            "text": "What principle is commonly used by generators in power plants?",
+            "options": [
+              "Refraction",
+              "Osmosis",
+              "Natural selection",
+              "Electromagnetic induction"
+            ],
+            "answer": 3,
+            "explanation": "Generators convert mechanical energy into electrical energy by electromagnetic induction.",
+            "subject": "Science 2",
+            "chapter": "Towards Green Energy"
+          },
+          {
+            "id": "science-2-5-4",
+            "text": "Which plant uses steam produced by nuclear heat to turn its generator?",
+            "options": [
+              "Nuclear power plant",
+              "Photovoltaic power plant",
+              "Wind power plant",
+              "Hydroelectric plant"
+            ],
+            "answer": 0,
+            "explanation": "Steam drives a turbine in a nuclear power plant.",
+            "subject": "Science 2",
+            "chapter": "Towards Green Energy"
+          },
+          {
+            "id": "science-2-5-5",
+            "text": "Which energy source is directly used by a wind turbine?",
+            "options": [
+              "Chemical energy of coal",
+              "Kinetic energy of moving air",
+              "Nuclear energy of uranium",
+              "Light absorbed by a solar cell"
+            ],
+            "answer": 1,
+            "explanation": "Wind turbines use the kinetic energy of moving air.",
+            "subject": "Science 2",
+            "chapter": "Towards Green Energy"
+          }
+        ]
+      },
+      {
+        "id": "science-2-ch-6",
+        "number": 6,
+        "name": "Animal Classification",
+        "questions": [
+          {
+            "id": "science-2-6-1",
+            "text": "A bat belongs to which animal class?",
+            "options": [
+              "Aves",
+              "Reptilia",
+              "Mammalia",
+              "Amphibia"
+            ],
+            "answer": 2,
+            "explanation": "Bats are mammals even though they can fly.",
+            "subject": "Science 2",
+            "chapter": "Animal Classification"
+          },
+          {
+            "id": "science-2-6-2",
+            "text": "Which phylum includes animals with cellular-level organisation such as sponges?",
+            "options": [
+              "Annelida",
+              "Arthropoda",
+              "Mollusca",
+              "Porifera"
+            ],
+            "answer": 3,
+            "explanation": "Sponges have a cellular level of organisation and belong to Porifera.",
+            "subject": "Science 2",
+            "chapter": "Animal Classification"
+          },
+          {
+            "id": "science-2-6-3",
+            "text": "Which animal is well known for improving soil and is considered a farmer's friend?",
+            "options": [
+              "Earthworm",
+              "Shark",
+              "Sparrow",
+              "Wall lizard"
+            ],
+            "answer": 0,
+            "explanation": "Earthworms improve soil structure and help recycle organic matter.",
+            "subject": "Science 2",
+            "chapter": "Animal Classification"
+          },
+          {
+            "id": "science-2-6-4",
+            "text": "Which of these animals can regenerate a lost arm?",
+            "options": [
+              "Pigeon",
+              "Starfish",
+              "Rabbit",
+              "Frog"
+            ],
+            "answer": 1,
+            "explanation": "Starfish have the ability to regenerate lost arms.",
+            "subject": "Science 2",
+            "chapter": "Animal Classification"
+          },
+          {
+            "id": "science-2-6-5",
+            "text": "Which body feature helps fish move through water with less resistance?",
+            "options": [
+              "Feathers",
+              "Jointed legs",
+              "Streamlined shape",
+              "Rigid wings"
+            ],
+            "answer": 2,
+            "explanation": "A streamlined body reduces resistance during swimming.",
+            "subject": "Science 2",
+            "chapter": "Animal Classification"
+          }
+        ]
+      },
+      {
+        "id": "science-2-ch-7",
+        "number": 7,
+        "name": "Introduction to Microbiology",
+        "questions": [
+          {
+            "id": "science-2-7-1",
+            "text": "Which microorganism group helps produce yoghurt from milk?",
+            "options": [
+              "Viruses",
+              "Protozoa",
+              "Moulds alone",
+              "Lactic acid bacteria"
+            ],
+            "answer": 3,
+            "explanation": "Lactic acid bacteria ferment milk sugars to produce yoghurt.",
+            "subject": "Science 2",
+            "chapter": "Introduction to Microbiology"
+          },
+          {
+            "id": "science-2-7-2",
+            "text": "Which microorganism is commonly used in commercial bread-making?",
+            "options": [
+              "Yeast",
+              "Amoeba",
+              "Spirogyra",
+              "Plasmodium"
+            ],
+            "answer": 0,
+            "explanation": "Yeast produces carbon dioxide during fermentation, helping dough rise.",
+            "subject": "Science 2",
+            "chapter": "Introduction to Microbiology"
+          },
+          {
+            "id": "science-2-7-3",
+            "text": "Which term describes helpful live microorganisms used in certain fermented foods?",
+            "options": [
+              "Antigens",
+              "Probiotics",
+              "Minerals",
+              "Pesticides"
+            ],
+            "answer": 1,
+            "explanation": "Probiotics are live microorganisms that may provide health benefits in appropriate amounts.",
+            "subject": "Science 2",
+            "chapter": "Introduction to Microbiology"
+          },
+          {
+            "id": "science-2-7-4",
+            "text": "Certain bacteria break down petroleum in contaminated environments. What application does this illustrate?",
+            "options": [
+              "Electroplating",
+              "Cloning",
+              "Bioremediation",
+              "Refraction"
+            ],
+            "answer": 2,
+            "explanation": "Bioremediation uses organisms to help break down pollutants.",
+            "subject": "Science 2",
+            "chapter": "Introduction to Microbiology"
+          },
+          {
+            "id": "science-2-7-5",
+            "text": "Which substance produced through microbial processing can be used as a sweetener?",
+            "options": [
+              "Cellulose",
+              "Sodium chloride",
+              "Iron",
+              "Xylitol"
+            ],
+            "answer": 3,
+            "explanation": "Xylitol can be obtained using microbial processing.",
+            "subject": "Science 2",
+            "chapter": "Introduction to Microbiology"
+          }
+        ]
+      },
+      {
+        "id": "science-2-ch-8",
+        "number": 8,
+        "name": "Cell Biology and Biotechnology",
+        "questions": [
+          {
+            "id": "science-2-8-1",
+            "text": "Which cells are capable of developing into specialised cell types?",
+            "options": [
+              "Stem cells",
+              "Mature red blood cells",
+              "Pollen grains only",
+              "Bacterial spores"
+            ],
+            "answer": 0,
+            "explanation": "Stem cells can self-renew and differentiate into specialised cells.",
+            "subject": "Science 2",
+            "chapter": "Cell Biology and Biotechnology"
+          },
+          {
+            "id": "science-2-8-2",
+            "text": "The development of unspecialised cells into specialised ones is called what?",
+            "options": [
+              "Fermentation",
+              "Differentiation",
+              "Refraction",
+              "Corrosion"
+            ],
+            "answer": 1,
+            "explanation": "Differentiation gives cells specialised structures and functions.",
+            "subject": "Science 2",
+            "chapter": "Cell Biology and Biotechnology"
+          },
+          {
+            "id": "science-2-8-3",
+            "text": "Dolly the sheep is associated with which biotechnology technique?",
+            "options": [
+              "Pollination",
+              "Carbon dating",
+              "Cloning",
+              "Electrolysis"
+            ],
+            "answer": 2,
+            "explanation": "Dolly was produced using a cloning technique.",
+            "subject": "Science 2",
+            "chapter": "Cell Biology and Biotechnology"
+          },
+          {
+            "id": "science-2-8-4",
+            "text": "Which cellular source can provide stem cells at birth?",
+            "options": [
+              "Mature hair shaft",
+              "Tooth enamel",
+              "Fingernail plate",
+              "Umbilical cord blood"
+            ],
+            "answer": 3,
+            "explanation": "Umbilical cord blood contains stem cells.",
+            "subject": "Science 2",
+            "chapter": "Cell Biology and Biotechnology"
+          },
+          {
+            "id": "science-2-8-5",
+            "text": "Which technique introduces selected genetic characteristics into a crop?",
+            "options": [
+              "Genetic engineering",
+              "Distillation",
+              "Centrifugation alone",
+              "Natural evaporation"
+            ],
+            "answer": 0,
+            "explanation": "Genetic engineering changes genetic material to introduce selected traits.",
+            "subject": "Science 2",
+            "chapter": "Cell Biology and Biotechnology"
+          }
+        ]
+      },
+      {
+        "id": "science-2-ch-9",
+        "number": 9,
+        "name": "Social Health",
+        "questions": [
+          {
+            "id": "science-2-9-1",
+            "text": "Which activity can help manage everyday stress?",
+            "options": [
+              "Avoiding all conversations",
+              "Enjoying a relaxing hobby",
+              "Ignoring feelings indefinitely",
+              "Staying awake all night"
+            ],
+            "answer": 1,
+            "explanation": "Positive hobbies and relaxation are among constructive ways to manage stress.",
+            "subject": "Science 2",
+            "chapter": "Social Health"
+          },
+          {
+            "id": "science-2-9-2",
+            "text": "Which group often has a strong social influence during adolescence?",
+            "options": [
+              "Unrelated strangers",
+              "Historical rulers",
+              "Peer group",
+              "Weather patterns"
+            ],
+            "answer": 2,
+            "explanation": "Peers can strongly influence choices and behaviour during adolescence.",
+            "subject": "Science 2",
+            "chapter": "Social Health"
+          },
+          {
+            "id": "science-2-9-3",
+            "text": "Which practice is a positive response to an upsetting online message?",
+            "options": [
+              "Share private information",
+              "Forward the message to everyone",
+              "Respond with threats",
+              "Seek help from a trusted adult"
+            ],
+            "answer": 3,
+            "explanation": "Seeking support and protecting private information promote cyber safety.",
+            "subject": "Science 2",
+            "chapter": "Social Health"
+          },
+          {
+            "id": "science-2-9-4",
+            "text": "Which example reflects healthy social relationships?",
+            "options": [
+              "Respectful communication",
+              "Bullying",
+              "Spreading rumours",
+              "Excluding others deliberately"
+            ],
+            "answer": 0,
+            "explanation": "Respectful communication helps maintain supportive social relationships.",
+            "subject": "Science 2",
+            "chapter": "Social Health"
+          },
+          {
+            "id": "science-2-9-5",
+            "text": "Which activity can support concentration during study?",
+            "options": [
+              "Constant notifications",
+              "Mindful meditation",
+              "Repeated interruptions",
+              "Skipping all rest"
+            ],
+            "answer": 1,
+            "explanation": "Meditation and a calm study environment can support attention.",
+            "subject": "Science 2",
+            "chapter": "Social Health"
+          }
+        ]
+      },
+      {
+        "id": "science-2-ch-10",
+        "number": 10,
+        "name": "Disaster Management",
+        "questions": [
+          {
+            "id": "science-2-10-1",
+            "text": "Which organisation specialises in responding to disasters in India?",
+            "options": [
+              "Indian Olympic Association",
+              "University Grants Commission",
+              "National Disaster Response Force",
+              "National Film Archive"
+            ],
+            "answer": 2,
+            "explanation": "The NDRF is a specialised disaster response force.",
+            "subject": "Science 2",
+            "chapter": "Disaster Management"
+          },
+          {
+            "id": "science-2-10-2",
+            "text": "Which of these is a natural disaster?",
+            "options": [
+              "Traffic collision",
+              "Factory fire caused by negligence",
+              "Cyberattack",
+              "Earthquake"
+            ],
+            "answer": 3,
+            "explanation": "Earthquakes are naturally occurring geological hazards.",
+            "subject": "Science 2",
+            "chapter": "Disaster Management"
+          },
+          {
+            "id": "science-2-10-3",
+            "text": "Which item belongs in a basic first-aid box?",
+            "options": [
+              "Sterile bandage",
+              "Glass ornament",
+              "Notebook decoration",
+              "Loose electrical wire"
+            ],
+            "answer": 0,
+            "explanation": "A sterile bandage is a standard first-aid supply.",
+            "subject": "Science 2",
+            "chapter": "Disaster Management"
+          },
+          {
+            "id": "science-2-10-4",
+            "text": "What is a main objective of disaster management?",
+            "options": [
+              "Increase damage",
+              "Reduce harm and loss",
+              "Ignore hazards",
+              "Delay emergency planning"
+            ],
+            "answer": 1,
+            "explanation": "Disaster management aims to reduce losses and support response and recovery.",
+            "subject": "Science 2",
+            "chapter": "Disaster Management"
+          },
+          {
+            "id": "science-2-10-5",
+            "text": "Which action is an example of disaster preparedness?",
+            "options": [
+              "Ignoring emergency information",
+              "Removing emergency supplies",
+              "Planning emergency communication",
+              "Blocking evacuation routes"
+            ],
+            "answer": 2,
+            "explanation": "Preparedness includes planning and organising before a disaster occurs.",
+            "subject": "Science 2",
+            "chapter": "Disaster Management"
+          }
+        ]
+      }
+    ]
+  }
+]
