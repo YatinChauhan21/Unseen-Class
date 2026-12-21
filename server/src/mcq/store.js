@@ -182,10 +182,11 @@ class MCQStore {
   }
 }
 
-let storePromise;
-export async function getMCQStore() {
-  if (!storePromise) {
-    storePromise = (async () => {
+// Sharing the isolated practice connection does not initialize the MCQ bank.
+let connectionPromise;
+export async function getPracticeConnection() {
+  if (!connectionPromise) {
+    connectionPromise = (async () => {
       if (mongoose.connection.readyState !== 1) throw new Error("Primary connection is not ready.");
       const dbName = isolatedDatabaseName(mongoose.connection.name, process.env.MCQ_DB_NAME || "unseenclass_mcq");
       // useDb selects a DIFFERENT logical database using the existing connection
@@ -198,9 +199,7 @@ export async function getMCQStore() {
           await connection.asPromise();
         } else connection = mongoose.connection.useDb(dbName, { useCache:true });
         if (connection.name !== dbName || connection === mongoose.connection) throw new Error("MCQ database isolation check failed.");
-        const store = new MCQStore(connection);
-        await store.ready;
-        return store;
+        return connection;
       } catch (err) {
         if (separateUri && connection) await connection.close().catch(()=>{});
         else if (connection && connection !== mongoose.connection) {
@@ -208,7 +207,19 @@ export async function getMCQStore() {
         }
         throw err;
       }
-    })().catch(error=>{ storePromise=undefined; throw error; });
+    })().catch(error=>{ connectionPromise=undefined; throw error; });
+  }
+  return connectionPromise;
+}
+
+let storePromise;
+export async function getMCQStore() {
+  if (!storePromise) {
+    storePromise = getPracticeConnection().then(async connection => {
+      const store = new MCQStore(connection);
+      await store.ready;
+      return store;
+    }).catch(error=>{ storePromise=undefined; throw error; });
   }
   return storePromise;
 }

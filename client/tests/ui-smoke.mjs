@@ -8,12 +8,16 @@ import { tmpdir } from "node:os";
 import { join, resolve, dirname, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createFixtureAPI } from "../../server/tests/mcq-fixture.mjs";
+import { paperFixture, samplePDF } from "../../server/tests/paper-fixture.mjs";
 import { testWorkbook } from "./xlsx-fixture.mjs";
 
 const client = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const temp = mkdtempSync(join(process.env.UI_TEST_TEMP || tmpdir(), "unseenclass-ui-"));
 const out = join(temp, "dist");
-const subject = { _id: "s1", slug: "science-1", name: "Science 1", icon:"S1", description: "Physics and chemistry" };
+const paperAPI = paperFixture((req,res,next)=>req.headers.authorization==="Bearer mock-admin"?next():res.sendStatus(401));
+const subject = {...paperAPI.subjects[0], description: "Physics and chemistry"};
+const questionPath = join(temp,"questions.pdf");
+writeFileSync(questionPath,samplePDF("Practice questions"));
 const chapter = { _id: "c1", name: "Gravitation", subject, description: "Study gravity and motion" };
 const resources = [
   { _id: "r1", title: "Gravitation Revision Notes", type:"Notes", description:"Chapter concepts and formulas", fileUrl:"/uploads/test.pdf" },
@@ -30,13 +34,14 @@ const server = createServer((req, res) => {
   const url = new URL(req.url, "http://localhost");
   if (url.pathname.startsWith("/api/")) {
     requests.push(req.method + " " + url.pathname);
+    if (url.pathname.includes("/practice-papers")) return paperAPI.app(req,res);
     if(url.pathname.startsWith("/api/admin/mcq")||url.pathname.startsWith("/api/public/mcq")) return mcqAPI(req,res);
     let data;
-    if(url.pathname==="/api/admin/subjects")data=[subject];
+    if(url.pathname==="/api/admin/subjects")data=paperAPI.subjects;
     else if(url.pathname==="/api/admin/chapters")data=[chapter];
     else if(url.pathname==="/api/admin/resources")data=[];
     else if(url.pathname==="/api/admin/stats")data={subjects:1,chapters:1,resources:0,downloads:0};
-    if (url.pathname === "/api/public/subjects" || url.pathname === "/api/public/pyqs") data = [subject];
+    if (url.pathname === "/api/public/subjects" || url.pathname === "/api/public/pyqs") data = paperAPI.subjects;
     else if (url.pathname === "/api/public/subjects/science-1") data = { subject, chapters:[chapter] };
     else if (url.pathname === "/api/public/chapters/c1") data = { chapter, resources };
     else if (url.pathname === "/api/public/pyqs/science-1") data = { subject, resources:[pyq] };
@@ -174,7 +179,10 @@ try {
   await waitFor(()=>evaluate("!document.querySelector('.typing-toggle') && document.querySelector('.study-title-text')?.textContent==='Score better.'"),"reduced motion static headline");
   await send("Emulation.setEmulatedMedia",{features:[{name:"prefers-reduced-motion",value:"no-preference"}]});
   await viewport(375,812,true);
-  await click(".menu-button"); await until(".main-navigation.open"); await click('.main-navigation a[href="/practice"]');
+  await click(".menu-button"); await until(".main-navigation.open");
+  assert.ok(await evaluate(`document.querySelector('.main-navigation a[href="/practice-papers"]').getBoundingClientRect().height >= 44`),"Practice Papers must be a visible mobile menu item");
+  await screen("mobile-menu");
+  await click('.main-navigation a[href="/practice"]');
   await textIs("Choose a chapter"); await fit("practice mobile"); await screen("practice-mobile");
   await evaluate("(()=>{const select=document.querySelector('.practice-chapter-picker select');select.value='science-1-ch-1';select.dispatchEvent(new Event('change',{bubbles:true}));})()");
   await textIs("Science 1 · Gravitation"); await click(".practice-start .primary-btn"); await textIs("Question 1 of 5");
@@ -206,15 +214,61 @@ try {
     await until(selector);
     await evaluate(`(()=>{const el=document.querySelector(${JSON.stringify(selector)});const setter=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),"value").set;setter.call(el,${JSON.stringify(value)});el.dispatchEvent(new Event(el.tagName==="SELECT"?"change":"input",{bubbles:true}));})()`);
   }
-  async function setFile(path){
-    await until('.mcq-editor input[type="file"]');
+  async function setFile(path,selector='.mcq-editor input[type="file"]'){
+    await until(selector);
     const document=await send("DOM.getDocument",{depth:1});
-    const node=await send("DOM.querySelector",{nodeId:document.root.nodeId,selector:'.mcq-editor input[type="file"]'});
+    const node=await send("DOM.querySelector",{nodeId:document.root.nodeId,selector});
     await send("DOM.setFileInputFiles",{nodeId:node.nodeId,files:[path]});
   }
   // Test only against the in-memory store and mock admin token.
   await evaluate("localStorage.setItem('unseen_admin_token','mock-admin')");
   await navigate("/admin");await textIs("Manage MCQs");
+  await evaluate("[...document.querySelectorAll('.sidebar button')].find(b=>b.textContent==='Practice Papers').click()");
+  await until('.pp-form:not(:disabled)');
+  await until('.pp-record, .pp-admin .panel:last-child .muted');
+  const english=paperAPI.subjects[1];
+  await fill('.pp-form select',english._id);
+  await fill('.pp-form [name="title"]',"Revision Set 1");
+  await fill('.pp-form [name="description"]',"Reading and writing · 40 marks");
+  await setFile(questionPath,'.pp-form [name="paper"]');
+  await click('.pp-form [name="published"]');
+  await click('.pp-form [type="submit"]');
+  await textIs("Draft saved.");await textIs("No answer key");
+  await click('.pp-record .pp-btn');await textIs("Edit practice paper");
+  await click('.pp-form [name="answersMode"][value="link"]');
+  await fill('.pp-form [name="answersUrl"]',"https://pdf.example/answer-key.pdf");
+  await click('.pp-form [name="published"]');await fit("paper editor");
+  await screen("paper-editor");
+  await viewport(375,812,true);await fit("paper editor mobile");
+  await evaluate("document.querySelector('.pp-admin').scrollIntoView({block:'start'})");await screen("paper-editor-mobile");
+  await click('.pp-form [type="submit"]');await textIs("Paper published.");
+  await navigate("/"); await click('.prep-entrance a[href="/practice-papers"]');await textIs("English");
+  await fit("paper subjects");await screen("paper-subjects");
+  await click('.pp-page a[href="/practice-papers/'+subject._id+'"]');await textIs("No practice papers");
+  await click(".pp-page .back");await textIs("English");
+  await click('.pp-page a[href="/practice-papers/'+english._id+'"]');
+  await textIs("Revision Set 1");await click('.pp-paper');await textIs("Show");await sleep(200);await screen("papers-mobile");
+  for (const width of [320,375,768,1161,1440]) {
+    await viewport(width,820,width<800);
+    await fit("papers "+width);
+  }
+  await screen("papers-desktop");
+  await send("Browser.setDownloadBehavior",{behavior:"allow",downloadPath:temp});
+  for(const [slot,label,content] of [["paper","Question paper","Practice questions"],["answers","Answer key","Linked answer key"]]){
+    if(slot==="answers") {await viewport(375,812,true);await click('.pp-answers');}
+    await click('.pp-tray button:first-of-type');await until("dialog.pp-viewer[open] iframe");
+    await waitFor(()=>requests.some(r=>r.endsWith("/"+slot+"/show")),"PDF inline "+slot);
+    await fit("preview "+slot);await sleep(350);await screen("preview-"+slot);
+    await click('.pp-close');
+    await click('.pp-tray button:last-of-type');
+    const target=join(temp,"Revision Set 1 - "+label+".pdf");
+    await waitFor(()=>existsSync(target),"PDF download "+slot);
+    assert.deepEqual(readFileSync(target),samplePDF(content));
+  }
+  await fill(".pp-list-top input","other");await textIs("No papers match");
+  await navigate("/subject/science-1");await until('a[href="/practice-papers/'+subject._id+'"]');
+  console.log("Practice Papers passed: draft, publish, upload, linked answers, subject browsing, both previews and downloaded PDF bytes.");
+  await viewport(1440,900,false);await navigate("/admin");await textIs("Manage MCQs");
   await evaluate("[...document.querySelectorAll('.sidebar button')].find(b=>b.textContent==='Manage MCQs').click()");
   await textIs("Set up MCQ Manager");await click(".mcq-setup .primary-btn");
   await textIs("100 starter questions imported.");await textIs("5 questions");await fit("MCQ admin desktop");
@@ -241,9 +295,9 @@ try {
   await viewport(375,812,true);await evaluate("document.querySelector('.mcq-manager').scrollIntoView({block:'start'})");await fit("MCQ admin mobile");await screen("mcq-admin-mobile");
   await navigate("/practice");await waitFor(()=>evaluate("document.querySelector('.practice-intro-stat strong')?.textContent==='102'"),"102 published practice questions");await fill(".practice-chapter-picker select","science-1-ch-1");
   await textIs("7 available");await click(".practice-start .primary-btn");await textIs("Updated manual test question");await fit("managed quiz mobile");await screen("managed-quiz");
-  assert.ok(requests.filter(request=>!request.startsWith("GET ")).every(request=>request.includes("/api/admin/mcq/")),"Only mock MCQ admin routes may receive writes");
+  assert.ok(requests.filter(request=>!request.startsWith("GET ")).every(request=>request.includes("/api/admin/mcq/")||request.includes("/api/admin/practice-papers")),"Only mock admin routes may receive writes");
   assert.deepEqual(errors, []);
-  console.log("Browser smoke test passed: existing site, starter quiz, MCQ setup, CSV and compressed XLSX import, drafts, manual add/edit, published managed quiz and responsive layouts. All writes stayed in the in-memory mock MCQ store.");
+  console.log("Browser smoke test passed. All writes stayed in the in-memory stores.");
   console.log("Screenshots: "+temp);
 } finally {
   ws?.close();

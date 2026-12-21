@@ -179,3 +179,16 @@ node --test client/tests/exams.test.mjs client/tests/practice.test.mjs client/te
 npm --prefix client run build
 node client/tests/ui-smoke.mjs
 ```
+
+## 10. Practice Papers
+
+Open **Admin → Practice Papers**, choose a subject from **Subjects** and enter the paper title. Attach the question paper by uploading a PDF or pasting a public HTTPS PDF link. The answer key has its own source. Choose **Add later** to publish a paper without solutions. Clear **Visible to students** to save a draft. Select **Edit** to publish a draft, add or replace solutions, or move a paper to another subject.
+
+Students use **Practice Papers** in the menu, on the home page or inside a subject. Choose a subject, then **Paper** or **Answers** and **Show** or **Download**. The preview includes **Open in new tab** for devices without embedded PDF support.
+
+- The catalog reads the existing subject IDs. A removed subject's papers become hidden. An admin can reassign them or delete them.
+- Uploads use the existing Cloudinary account and a dedicated `unseen-class/practice-papers` folder. Each upload has a 25 MB limit. Enable public PDF delivery on that account. Deleting a paper removes its managed uploads. External links stay at the original host.
+- Direct HTTPS links must return an accessible PDF of up to 25 MB without signing in. The API checks the PDF header on save and streams the file on request. For Google Drive, paste a file sharing link and allow anyone with the link to view and download. Drive provides the preview and download and controls file permissions. Drafts are hidden on the site, but do not revoke access to an external sharing link.
+- Paper metadata lives in `practice_papers` in the separate practice database configured in section 8. The application needs permission to create that collection. MCQ Manager initialization is optional. Existing subject, chapter, resource and MCQ data require no migration.
+
+This feature requires the API and client updates. Install the dependencies from their lockfiles. Run `node --test server/tests/papers.test.mjs` and `node client/tests/ui-smoke.mjs` from the project root for isolated verification with sample PDFs and in-memory storage.

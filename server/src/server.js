@@ -7,6 +7,7 @@ import authRoutes from "./routes/auth.js";
 import publicRoutes from "./routes/public.js";
 import adminRoutes from "./routes/admin.js";
 import { createMCQPublicRouter, createMCQAdminRouter } from "./mcq/routes.js";
+import { createPaperRouters } from "./papers/routes.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -45,6 +46,9 @@ app.use(
 app.use("/api/admin/mcq", createMCQAdminRouter());
 app.use("/api/public/mcq", createMCQPublicRouter());
 app.use(express.json());
+const papers = createPaperRouters();
+app.use("/api/admin/practice-papers", papers.admin);
+app.use("/api/public/practice-papers", papers.public);
 
 app.use("/uploads", express.static(path.resolve("uploads")));
 

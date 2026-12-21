@@ -1,6 +1,6 @@
 import { Router } from "express";
 import multer from "multer";
-import { v2 as cloudinary } from "cloudinary";
+import { uploadToCloudinary, removeFromCloudinary } from "../utils/pdfStorage.js";
 
 import Subject from "../models/Subject.js";
 import Chapter from "../models/Chapter.js";
@@ -45,27 +45,6 @@ const upload = multer({
 // ─────────────────────────────────────────────
 // UPLOAD PDF TO CLOUDINARY
 // ─────────────────────────────────────────────
-
-const uploadToCloudinary = (file) => {
-  return new Promise((resolve, reject) => {
-    const stream = cloudinary.uploader.upload_stream(
-      {
-        folder: "unseen-class/pdfs",
-        resource_type: "image"
-      },
-      (error, result) => {
-        if (error) {
-          console.error("Cloudinary upload error:", error);
-          reject(error);
-        } else {
-          resolve(result);
-        }
-      }
-    );
-
-    stream.end(file.buffer);
-  });
-};
 
 // ─────────────────────────────────────────────
 // STATS
@@ -600,13 +579,7 @@ router.delete(
               ""
             );
 
-          await cloudinary.uploader.destroy(
-            publicId,
-            {
-              resource_type:
-                "image"
-            }
-          );
+          await removeFromCloudinary(publicId);
         }
       } catch (error) {
         console.error(

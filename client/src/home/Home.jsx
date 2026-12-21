@@ -146,6 +146,7 @@ export default function Home() {
     <section className="prep-entrance" aria-labelledby="exam-prep-title">
       <h2 id="exam-prep-title">Exam prep</h2>
       <div>
+        <Link to="/practice-papers">Practice Papers <span aria-hidden="true">&rarr;</span></Link>
         <Link to="/pyq-analyser">PYQ Analyser <span aria-hidden="true">→</span></Link>
         <Link to="/question-bank">Question Bank <span aria-hidden="true">→</span></Link>
         <Link to="/mock-tests">Mock Tests <span aria-hidden="true">→</span></Link>

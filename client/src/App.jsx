@@ -18,6 +18,8 @@ const Practice = lazy(() => import("./practice/Practice"));
 const ExamPrep = lazy(() => import("./exams/ExamPrep"));
 const SearchPage = lazy(() => import("./search/SearchPage"));
 const MCQManager = lazy(() => import("./admin/MCQManager"));
+const PracticePapers = lazy(() => import("./papers/PracticePapers"));
+const PaperManager = lazy(() => import("./papers/PaperManager"));
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -43,6 +45,7 @@ function Header() {
         <NavLink end to="/">Home</NavLink>
         <NavLink to="/subjects">Subjects</NavLink>
         <NavLink to="/pyqs">PYQs</NavLink>
+        <NavLink to="/practice-papers">Practice Papers</NavLink>
         <NavLink to="/pyq-analyser" className={["/question-bank","/mock-tests"].includes(location.pathname) ? "active" : ""}>Exam Prep</NavLink>
         <NavLink to="/practice">MCQ Practice</NavLink>
         <NavLink to="/daily-challenge">Daily Challenge</NavLink>
@@ -100,6 +103,7 @@ function SubjectPage() {
       <span className="eyebrow">{data.subject.icon} {data.subject.name}</span>
       <h1>{data.subject.name}</h1>
       <p className="muted">{data.subject.description}</p>
+      <Link className="practice-text-btn prep-from-papers" to={`/practice-papers/${data.subject._id}`}>Practice papers &amp; answer keys &rarr;</Link>
 
       <div className="chapter-list">
         {data.chapters.map((chapter, i) => (
@@ -423,6 +427,7 @@ function Admin() {
         <Link className="brand" to="/"><span className="brand-mark">U</span><strong>UNSEEN CLASS</strong></Link>
         <button className={tab==="resources"?"active":""} onClick={()=>setTab("resources")}>📄 Resources</button>
         <button className={tab==="mcqs"?"active":""} onClick={()=>setTab("mcqs")}>Manage MCQs</button>
+        <button className={tab==="papers"?"active":""} onClick={()=>{setMessage("");setTab("papers")}}>Practice Papers</button>
         <button className={tab==="pyqs"?"active":""} onClick={()=>setTab("pyqs")}>📑 PYQs</button>
         <button className={tab==="chapters"?"active":""} onClick={()=>setTab("chapters")}>📚 Chapters</button>
         <button className={tab==="subjects"?"active":""} onClick={()=>setTab("subjects")}>📘 Subjects</button>
@@ -447,6 +452,8 @@ function Admin() {
         </div>
 
         {tab === "mcqs" && <Suspense fallback={<div className="loader">Loading MCQ Manager…</div>}><MCQManager onUnauthorized={logout} /></Suspense>}
+
+        {tab === "papers" && <Suspense fallback={<div className="loader">Loading practice papers…</div>}><PaperManager subjects={subjects} onUnauthorized={logout} /></Suspense>}
 
         {tab === "resources" && (
           <>
@@ -627,6 +634,8 @@ export default function App() {
           <Route path="/chapter/:id" element={<ChapterPage />} />
           <Route path="/pyqs" element={<PYQs />} />
           <Route path="/pyqs/:slug" element={<PYQSubjectPage />} />
+          <Route path="/practice-papers" element={<PracticePapers />} />
+          <Route path="/practice-papers/:subjectId" element={<PracticePapers />} />
           <Route path="/pyq-analyser" element={<ExamPrep view="analysis" />} />
           <Route path="/question-bank" element={<ExamPrep view="bank" />} />
           <Route path="/mock-tests" element={<ExamPrep view="test" />} />

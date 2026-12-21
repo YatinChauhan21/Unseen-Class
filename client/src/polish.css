@@ -138,7 +138,11 @@ footer { background:#fff; padding:21px 18px; }
 .prep-entrance a:last-child { padding-right:0; }
 .prep-entrance a:hover, .prep-from-papers:hover { text-decoration:underline; }
 .prep-from-papers { display:inline-block; margin-bottom:10px; }
-@media (min-width:1061px) and (max-width:1150px) { .phase-header .main-navigation { gap:9px; } }
+@media (min-width:1161px) and (max-width:1240px) { .phase-header .main-navigation { gap:12px; } }
+@media (min-width:651px) and (max-width:1000px) {
+  .prep-entrance { gap:14px; padding:16px; }
+  .prep-entrance div { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:10px; }
+}
 @media (max-width:820px) {
   .prep-entrance { width:calc(100% - 44px); padding:15px 18px; gap:14px; }
   .prep-entrance a { padding:3px 12px; font-size:14px; }
@@ -150,14 +154,14 @@ footer { background:#fff; padding:21px 18px; }
   .prep-entrance a { border:0; border-top:1px solid #d6d4ea; padding:11px 0; min-height:44px; }
 }
 
-@media (max-width:1060px) {
+@media (max-width:1160px) {
   .phase-header { height:64px; padding:0 22px; }
   .mobile-nav-actions { display:flex; align-items:center; gap:7px; }
   .mobile-search,.menu-button { padding:9px 13px; min-height:40px; border:1px solid var(--line); border-radius:7px; background:#fff; color:var(--ink); font-weight:650; font-size:13px; }
   .mobile-search { color:var(--primary); background:#f7f6fd; }
   .phase-header .main-navigation { display:none; position:absolute; left:0; right:0; top:100%; flex-direction:column; padding:12px 22px 18px; background:#fff; border-bottom:1px solid var(--line); box-shadow:0 10px 20px #27334f12; align-items:stretch; gap:2px; }
-  .phase-header .main-navigation.open { display:flex; }
-  .phase-header .main-navigation a { min-height:44px; padding:11px 12px; border-radius:7px; font-size:14px; }
+  .phase-header .main-navigation.open { display:flex; max-height:calc(100dvh - 64px); overflow:auto; }
+  .phase-header .main-navigation.open a { display:flex; flex:none; min-height:44px; padding:11px 12px; border-radius:7px; font-size:14px; }
   .phase-header .main-navigation a.active { background:#f1effb; }
   .home-hero { gap:30px; }
   .home-page .home-practice { padding:17px; }
