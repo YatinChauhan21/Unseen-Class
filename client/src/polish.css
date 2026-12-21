@@ -131,6 +131,24 @@ input,select,textarea { border-radius:8px; }
 .auth-card { border-radius:12px; box-shadow:none; }
 .brand-mark,.brand-mark.large { border-radius:8px; box-shadow:none; }
 footer { background:#fff; padding:21px 18px; }
+.prep-entrance { max-width:1180px; width:calc(100% - 52px); margin:0 auto 32px; display:flex; align-items:center; padding:20px 24px; gap:30px; border-radius:10px; background:#eeedf8; color:#282456; }
+.prep-entrance h2 { font-size:19px; margin:0; letter-spacing:-.03em; }
+.prep-entrance div { display:flex; flex:1; justify-content:space-between; }
+.prep-entrance a { border-left:1px solid #ccc9e3; display:flex; flex:1; align-items:center; justify-content:space-between; gap:10px; padding:3px 26px; font-size:15px; font-weight:650; color:#40398e; }
+.prep-entrance a:last-child { padding-right:0; }
+.prep-entrance a:hover, .prep-from-papers:hover { text-decoration:underline; }
+.prep-from-papers { display:inline-block; margin-bottom:10px; }
+@media (min-width:1061px) and (max-width:1150px) { .phase-header .main-navigation { gap:9px; } }
+@media (max-width:820px) {
+  .prep-entrance { width:calc(100% - 44px); padding:15px 18px; gap:14px; }
+  .prep-entrance a { padding:3px 12px; font-size:14px; }
+}
+@media (max-width:650px) {
+  .prep-entrance { display:block; margin-bottom:22px; width:calc(100% - 34px); padding:14px 18px 6px; }
+  .prep-entrance h2 { font-size:17px; margin:0 0 6px; }
+  .prep-entrance div { display:block; }
+  .prep-entrance a { border:0; border-top:1px solid #d6d4ea; padding:11px 0; min-height:44px; }
+}
 
 @media (max-width:1060px) {
   .phase-header { height:64px; padding:0 22px; }

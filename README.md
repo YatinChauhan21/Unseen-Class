@@ -153,3 +153,29 @@ node client/tests/ui-smoke.mjs
 ```
 
 Tests use an in-memory MCQ store and temporary Chrome profile. They do not open or modify the configured MongoDB database. The browser test checks CSV and XLSX imports, editing, drafting, publishing, and student practice. Deploy the updated server and frontend together.
+
+## 9. Phase 2 — Exam Prep
+
+Students can use all three pages without signing in. Each page loads only the selected subject's data. This release requires only a frontend build and deployment. The server, environment variables, MongoDB collections and MCQ Manager are unchanged.
+
+- **PYQ Analyser** (`/pyq-analyser`) counts the distinct papers that mention a topic. The paper index shows short descriptions, question numbers and board marks when available. A question covering several topics appears once per paper in the index. Revision picks use past frequency and do not predict the next exam.
+- **Question Bank** (`/question-bank`) has 157 original practice questions across 27 chapters. Filter by subject, chapter, year of a related paper, practice marks, question type or text. Practice wording and marks are independent of the original papers. Use the existing PYQ PDFs for the original wording and diagrams.
+- **Mock Tests** (`/mock-tests`) offers 20 or 40 marks across all chapters and 5 or 10 marks within one chapter. Allow two minutes per mark. MCQs score automatically. Students compare written responses with the models and assign their own marks. Skips score zero. A tab keeps one attempt per subject in `sessionStorage`, including the original deadline. Reloading or returning after expiry opens the review. Closing the tab can clear the attempt.
+
+### Coverage and maintenance
+
+| Subject | Source coverage | Distinct paper references |
+| --- | --- | ---: |
+| Science 1 | UnseenClass topic summary for July 2019 and March 2022–2026. Selected numbered references from the first four papers. March 2025 and 2026 have topic coverage only. | 75 |
+| Science 2 | UnseenClass Science 2 analysis for March 2019, 2020, 2022–2024, July 2025 and March 2026. | 194 |
+| Geometry | UnseenClass Geometry PYQ and theorems report for March 2019, 2020 and 2022–2026. | 192 |
+
+Edit the reviewed subject files in `client/src/exams/data/` and rebuild the frontend to publish changes. Keep chapter order and question IDs stable. Each item has a topic, related years, practice type and marks, prompt and solution. MCQs have four options and a zero-based answer index. Each optional `refs` entry contains the paper year, question number, board marks and a short description, in that order. Add a new subject to `SUBJECTS` in `engine.js` and the lazy imports in `ExamPrep.jsx`. Update coverage assertions when the reviewed counts change.
+
+Run these checks from the project root with Chrome available for the browser test.
+
+```powershell
+node --test client/tests/exams.test.mjs client/tests/practice.test.mjs client/tests/mcq-import.test.mjs server/tests/search.test.mjs server/tests/mcq.test.mjs
+npm --prefix client run build
+node client/tests/ui-smoke.mjs
+```

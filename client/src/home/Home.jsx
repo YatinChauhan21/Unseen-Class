@@ -133,7 +133,7 @@ export default function Home() {
         <div className="home-hero-copy">
           <p className="board-label">Maharashtra SSC &middot; Class 10</p>
           <StudyTitle />
-          <p className="hero-description">Chapter-wise notes, previous year papers and MCQ practice. Everything you need for SSC revision, free.</p>
+          <p className="hero-description">Find chapter-wise notes, explore past papers and test yourself with free SSC practice questions.</p>
           <HomeSearch />
           <div className="hero-quick-links">
             <Link to="/subjects">Browse subjects <span aria-hidden="true">&rarr;</span></Link>
@@ -143,6 +143,14 @@ export default function Home() {
         <PracticeEntry />
       </section>
     </div>
+    <section className="prep-entrance" aria-labelledby="exam-prep-title">
+      <h2 id="exam-prep-title">Exam prep</h2>
+      <div>
+        <Link to="/pyq-analyser">PYQ Analyser <span aria-hidden="true">→</span></Link>
+        <Link to="/question-bank">Question Bank <span aria-hidden="true">→</span></Link>
+        <Link to="/mock-tests">Mock Tests <span aria-hidden="true">→</span></Link>
+      </div>
+    </section>
     <section className="section home-subjects" aria-labelledby="home-subjects-title">
       <div className="section-heading">
         <div><h2 id="home-subjects-title">Explore subjects</h2><p className="muted">Find chapter-wise study materials.</p></div>
