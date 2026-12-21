@@ -1,49 +1,17 @@
-// The reference index is editorial data. Practice marks and board marks are independent.
 export const SUBJECTS = [
-  { id: "science-1", name: "Science 1", years: [2019, 2022, 2023, 2024, 2025, 2026], july: 2019,
-    source: "UnseenClass Science 1 chapter-wise repetition study. Year counts cover six papers. Question numbers and marks are available for selected references only." },
-  { id: "science-2", name: "Science 2", years: [2019, 2020, 2022, 2023, 2024, 2025, 2026], july: 2025,
-    source: "UnseenClass Science 2 paper index, covering 194 question groups. Each group is assigned to one main topic, including internal choices." },
-  { id: "geometry", name: "Geometry", years: [2019, 2020, 2022, 2023, 2024, 2025, 2026],
-    source: "UnseenClass Geometry question bank, covering 192 sub-question references from seven March papers, including internal choices." }
+  { id: "science-1", name: "Science 1" },
+  { id: "science-2", name: "Science 2" },
+  { id: "geometry", name: "Geometry" }
 ];
-
-export function session(subject, year) {
-  return (subject.july === year ? "Jul " : "Mar ") + year;
-}
 
 export function indexBank(data) {
   return data.chapters.flatMap((chapter, i) => chapter.items.map(item => ({
-    ...item, chapter: chapter.name, number: i + 1, refs: item.refs || []
+    ...item, chapter: chapter.name, number: i + 1
   })));
 }
 
-export function filterItems(items, { chapter, year, type, marks, search, topic } = {}) {
-  const term = (search || "").trim().toLowerCase();
-  return items.filter(q => (!chapter || q.number === Number(chapter)) &&
-    (!year || q.years.includes(Number(year))) &&
-    (!type || q.type === type) && (!marks || q.marks === Number(marks)) &&
-    (!topic || q.id === topic) &&
-    (!term || [q.topic, q.text, q.chapter, ...q.refs.map(r=>r[3])].some(t => t.toLowerCase().includes(term))));
-}
-
-// A paper question can cover more than one topic. Count its locator only once.
-export function paperIndex(items, {year, boardMarks, search}={}) {
-  const rows = new Map();
-  const term = (search || "").trim().toLowerCase();
-  for (const q of items) for (const [y,num,marks,label] of q.refs) {
-    if (year && y !== Number(year)) continue;
-    if (boardMarks && marks !== Number(boardMarks)) continue;
-    if (term && ![label,num,q.topic,q.chapter].some(t=>t.toLowerCase().includes(term))) continue;
-    const key = y + "-" + num;
-    if (!rows.has(key)) rows.set(key, {key, year:y, num, label, marks, related:[]});
-    rows.get(key).related.push(q);
-  }
-  return [...rows.values()].sort((a,b)=>b.year-a.year || a.marks-b.marks || a.num.localeCompare(b.num, "en", {numeric:true}));
-}
-
-export function byFrequency(a, b) {
-  return b.years.length - a.years.length || a.number - b.number || a.topic.localeCompare(b.topic);
+export function chapterPool(questions, chapter) {
+  return chapter ? questions.filter(q => q.number === Number(chapter)) : questions;
 }
 
 export function shuffle(items, random = Math.random) {

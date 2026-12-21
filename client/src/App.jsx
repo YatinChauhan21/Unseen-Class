@@ -46,7 +46,7 @@ function Header() {
         <NavLink to="/subjects">Subjects</NavLink>
         <NavLink to="/pyqs">PYQs</NavLink>
         <NavLink to="/practice-papers">Practice Papers</NavLink>
-        <NavLink to="/pyq-analyser" className={["/question-bank","/mock-tests"].includes(location.pathname) ? "active" : ""}>Exam Prep</NavLink>
+        <NavLink to="/mock-tests">Mock Tests</NavLink>
         <NavLink to="/practice">MCQ Practice</NavLink>
         <NavLink to="/daily-challenge">Daily Challenge</NavLink>
         <NavLink to="/search" className="nav-search">Search</NavLink>
@@ -213,7 +213,6 @@ function PYQs() {
     <section className="section page">
       <span className="eyebrow">PREVIOUS YEAR QUESTIONS</span>
       <h1>PYQs</h1>
-      <Link className="practice-text-btn prep-from-papers" to="/pyq-analyser">Explore repeated topics and exam questions →</Link>
       <p className="muted">Choose a subject to find all uploaded previous-year question paper PDFs.</p>
 
       <div className="subject-grid pyq-subject-grid">
@@ -620,6 +619,16 @@ function Admin() {
 function Loader(){ return <div className="loader">Loading…</div>; }
 function Empty({text}){ return <div className="empty">{text}</div>; }
 
+// Keep the subject and chapter from old bookmarks, without carrying over search terms.
+function MockTestRedirect() {
+  const previous = new URLSearchParams(useLocation().search);
+  const selection = new URLSearchParams();
+  for (const key of ["subject", "chapter"]) {
+    if (previous.get(key)) selection.set(key, previous.get(key));
+  }
+  return <Navigate replace to={{ pathname: "/mock-tests", search: selection.toString() }} />;
+}
+
 export default function App() {
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -636,9 +645,9 @@ export default function App() {
           <Route path="/pyqs/:slug" element={<PYQSubjectPage />} />
           <Route path="/practice-papers" element={<PracticePapers />} />
           <Route path="/practice-papers/:subjectId" element={<PracticePapers />} />
-          <Route path="/pyq-analyser" element={<ExamPrep view="analysis" />} />
-          <Route path="/question-bank" element={<ExamPrep view="bank" />} />
-          <Route path="/mock-tests" element={<ExamPrep view="test" />} />
+          <Route path="/pyq-analyser" element={<Navigate replace to="/pyqs" />} />
+          <Route path="/question-bank" element={<MockTestRedirect />} />
+          <Route path="/mock-tests" element={<ExamPrep />} />
           <Route path="/search" element={<SearchPage />} />
           <Route path="/practice" element={<Practice key="practice" />} />
           <Route path="/daily-challenge" element={<Practice key="daily" daily />} />

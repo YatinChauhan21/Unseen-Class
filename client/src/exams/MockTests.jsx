@@ -38,13 +38,13 @@ function Review({paper,run,update,reset}) {
     </section>
     <div className="ep-review-body">
       <div>
-        <div className="ep-bank-heading"><h2>Answer review</h2>
+        <div className="ep-review-heading"><h2>Answer review</h2>
           <select aria-label="Review answers" value={mode} onChange={e=>setMode(e.target.value)}>
             <option value="all">All questions</option><option value="pending">Needs marking</option><option value="missed">Lost marks</option>
           </select>
         </div>
         {!reviewed.length && <div className="ep-empty">No questions in this view. <button className="ep-link" onClick={()=>setMode("all")}>View all</button></div>}
-        {reviewed.map(({q,answered,score})=><article className="ep-bank-row" key={q.id}>
+        {reviewed.map(({q,answered,score})=><article className="ep-review-row" key={q.id}>
           <div className="ep-item-meta"><span>{paper.indexOf(q)+1}. {q.topic}</span><span>{score===null?"Self-check":score+" / "+q.marks}</span></div>
           <h3>{q.text}</h3>
           <div className="ep-own"><strong>Your answer</strong><p>{answered?(q.options?q.options[run.answers[q.id]]:run.answers[q.id]):"Skipped"}</p></div>
@@ -172,9 +172,9 @@ export default function MockTests({subject,bank,chapter,pool,controls}) {
   return <>
     {!saved && <p className="ep-warning" role="alert">Browser storage unavailable. Keep this page open to retain your attempt.</p>}
     {!run ? <>
-      <p className="ep-test-intro">Choose a full paper or a shorter chapter test. Each attempt uses a new selection from the practice bank.</p>
+      <p className="ep-test-intro">Choose a subject for a full paper or select one chapter for a shorter test.</p>
       {controls}
-      <div className="ep-analysis-grid">
+      <div className="ep-setup-grid">
         <section className="ep-sheet ep-setup">
           <h2>Choose your paper</h2>
           <div className="ep-formats">{options.map(n=><button type="button" key={n} aria-pressed={total===n} onClick={()=>setSize(n)}>

@@ -120,32 +120,32 @@ try {
   await viewport(1440,900,false); await navigate("/"); await textIs("Science 1"); await fit("home desktop"); await screen("home-desktop");
   const beforeExam = requests.length;
   console.log("Exam previews: "+temp);
-  await click('.prep-entrance a[href="/pyq-analyser"]'); await textIs("Topic frequency");
-  await fit("analysis desktop"); await screen("exam-analysis");
-  await fill('.ep-controls [name="subject"]',"science-2"); await textIs("194 question groups");
-  await fill('.ep-controls [name="year"]',"2025"); await textIs("Jul 2025 selection");
-  await click(".ep-modes button:last-child");await textIs("28 references");
-  await fill('.ep-sheet-head [name="boardMarks"]',"3");await textIs("8 references");
-  await click(".ep-modes button:first-child");await textIs("Topic appearances");
-  await fill('.ep-controls [name="search"]',"connecting links");
-  await waitFor(()=>evaluate("document.querySelectorAll('.ep-matrix-toggle').length===1"),"filter topics");
-  await click('.ep-matrix-toggle'); await textIs("Jul 2025 · Q2(B)(i)");
-  await click('.ep-matrix-detail a'); await textIs("1 practice question");
-  await click('.ep-row-actions button'); await textIs("feeds its young");
-  await click('.ep-reset'); await textIs("58 practice questions");
-  await fill('.ep-controls [name="subject"]',"geometry"); await textIs("39 practice questions");
-  await fill('.ep-controls [name="type"]',"Theorem"); await textIs("tangent segments");
-  await fit("bank desktop"); await screen("exam-bank");
-  for(const width of [1062,990,821,780,550,375,320]) {
-    await viewport(width,800,width<800); await fit("bank "+width);
-    assert.ok(await evaluate("document.querySelector('.ep-tabs a').getBoundingClientRect().width>0"),"Visible exam tabs");
-  }
-  await click('.ep-tabs a:first-child'); await textIs("Topic frequency"); await fit("analysis narrow");
-  await click(".ep-modes button:last-child");await textIs("192 references");await fit("paper index narrow");
-  await click(".ep-modes button:first-child");
-  await viewport(375,812,true); await screen("exam-analysis-mobile");
-  await click('.ep-tabs a:last-child'); await textIs("Choose your paper"); await fit("test mobile");
+  const checkNavigation = async () => {
+    assert.equal(await evaluate(`document.querySelectorAll('a[href^="/pyq-analyser"],a[href^="/question-bank"]').length`),0);
+    assert.equal(await evaluate("/PYQ Analyser|Question Bank|Topic frequency/.test(document.body.innerText)"),false);
+  };
+  await checkNavigation();
+  assert.deepEqual(await evaluate(`Array.from(document.querySelectorAll('.prep-entrance a'),a=>a.pathname)`),["/practice-papers","/mock-tests"]);
+  await click('.prep-entrance a[href="/mock-tests"]'); await textIs("Choose your paper");
+  await checkNavigation(); await fit("test desktop"); await screen("mock-setup");
+  await fill('.ep-controls [name="subject"]',"science-2"); await textIs("Science 2");
+  await waitFor(()=>evaluate(`document.querySelector('.ep-controls [name="subject"]')?.value==='science-2'`),"subject loaded");
   await fill('.ep-controls [name="chapter"]',"1"); await textIs("10 marks");
+  await fill('.ep-controls [name="subject"]',"geometry"); await textIs("40 marks");
+  for(const width of [1161,1062,990,821,780,550,375,320]) {
+    await viewport(width,800,width<800); await fit("test setup "+width);
+  }
+  await viewport(375,812,true); await screen("mock-setup-mobile");
+  assert.equal(requests.length,beforeExam,"Test setup must not use a database");
+  await navigate("/pyq-analyser?subject=geometry&mode=papers");
+  await until('.pyq-subject-grid a');
+  assert.equal(await evaluate("location.pathname + location.search"),"/pyqs");
+  await checkNavigation();
+  const beforeMock = requests.length;
+  await navigate("/question-bank?subject=geometry&chapter=1&search=old&year=2023");
+  await textIs("10 marks");
+  assert.equal(await evaluate("location.pathname + location.search"),"/mock-tests?subject=geometry&chapter=1");
+  await checkNavigation();
   await click('.ep-formats button:last-child'); await click('.ep-setup .primary-btn'); await textIs("Question 1 of");
   await click('.ep-choices button:first-child'); await click('.ep-inline .ep-link'); await click('.ep-next .primary-btn');
   await fill('.ep-problem textarea',"My working"); await fit("written mobile"); await screen("exam-written");
@@ -161,8 +161,8 @@ try {
   await textIs("40 marks · 0 of"); await fit("test desktop"); await screen("exam-running");
   await evaluate("(()=>{const key='unseenclass-exam-run-v1-geometry';const saved=JSON.parse(sessionStorage.getItem(key));saved.end=Date.now()+2000;sessionStorage.setItem(key,JSON.stringify(saved));})()");
   await send("Page.reload"); await textIs("Time’s up"); await textIs("0% · Final score");
-  assert.equal(requests.length,beforeExam,"Exam pages must use no database requests");
-  console.log("Exam prep passed: paper sessions, cross-links, filters, answers, responsive views, test resume, flags, self-marking and expiry.");
+  assert.equal(requests.length,beforeMock,"Tests must use no database requests");
+  console.log("Mock tests passed, including old bookmarks, mobile selection, timer, review and expiry.");
   await navigate("/"); await textIs("Science 1");
   const titleHeight = await evaluate("document.querySelector('.study-title').getBoundingClientRect().height");
   await waitFor(()=>evaluate("document.querySelector('.study-title-text')?.textContent==='Revise faster.'"),"animated headline rotates");
